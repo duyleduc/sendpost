@@ -225,7 +225,7 @@ UI (item 4.6)
 ### M5 implementation notes: wait, extract, run isolation (5.1 to 5.3)
 
 Routes (both `accessProject`, capability `messages.read`, so viewers and `read` tokens can use them, in `internal/api/wait.go` and `extract.go`)
-- `GET /projects/{pid}/wait`: long poll. Query: `q` (message search syntax), `run`, header `X-Run-Id`, `after_id` (default 0), `count` (1 to 50, default 1), `timeout` (seconds, 0 to 120, default 30, 0 checks once). Answer is always 200 once authorized: `{"messages": [MessageSummary...], "timed_out": bool}`, oldest first, at most 200. `timed_out` is true when fewer than `count` matched, `messages` then holds the partial result. Bad parameters are 400, a foreign or unknown project is the usual 404 (before any subscription is opened).
+- `GET /projects/{pid}/wait`: long poll. Query: `q` (message search syntax), `run`, header `X-Run-Id`, `after_id` (default 0), `count` (1 to 50, default 1), `timeout` (seconds, 0 to 120, default 30, 0 checks once). Answer is always 200 once authorized (501 on a server built without the event bus, which only tests do): `{"messages": [MessageSummary...], "timed_out": bool}`, oldest first, at most 200. `timed_out` is true when fewer than `count` matched, `messages` then holds the partial result. Bad parameters are 400, a foreign or unknown project is the usual 404 (before any subscription is opened).
 - `GET /projects/{pid}/messages/{mid}/extract`: `{"message_id", "links": [string], "codes": [{"value", "kind"}]}`. Optional `link` (case insensitive substring filter on links) and `code_pattern` (RE2, 200 bytes at most, a bad one is 400). The message is read through the scoped repository (`Get` with the scope), so another project's message id is a 404.
 
 Wait semantics
@@ -284,6 +284,11 @@ GitHub Action (`action.yml` at the repository root, `.github/scripts/sandpost-ac
 Examples (`examples/jest`, `examples/pytest`, `examples/playwright`)
 - Each is self contained: a stand-in "application" that sends mail over SMTP with `X-Run-Id`, a small helper that runs the CLI, a test, a README and `ci.example.yml` (outside `.github/workflows/` on purpose, it would run in this repository's CI). They use `sandpost extract` through the installed binary so the examples show the same contract as the docs.
 - Syntax checked only (`node --check`, `py_compile`) and the two helpers were run against a fake API. The test suites were not run (no dependencies installed, no live server): treat them as unverified until a CI job runs them against a seeded Sandpost.
+
+Audit follow-up (after the three groups above)
+- Tags: migration `00009_tags_drop_case_sensitive_unique.sql` removes `UNIQUE (project_id, name)`. `UpsertTags` arbitrates on `(project_id, lower(name))`, and the second unique index made two concurrent inserts of one new tag fail with 23505. That path serves ingest tag rules (the `run:<id>` tag of the run isolation) and the Mailpit tag endpoints. The case insensitive index already implies the dropped rule.
+- Action: every code of the extract answer is masked with `::add-mask::`, not only `value`, because the `json` output carries them all. Masking only keeps them out of logs, step outputs stay readable by later steps of the job.
+- Known flake: `TestEndToEndDeliveryNeverReachesRealRecipientsWhenMisconfigured` (M4) failed once in a full parallel run and passed in every isolated run, so it is unexplained and not fixed here.
 
 ## 3. Data model (Postgres)
 
