@@ -49,6 +49,13 @@ func TestMigrateAndQueries(t *testing.T) {
 		t.Fatalf("post-migration status: %v %v", st, err)
 	}
 
+	// The case sensitive UNIQUE (project_id, name) is gone: next to the lower(name)
+	// index it made concurrent tag upserts fail on a constraint ON CONFLICT does not arbitrate.
+	var plain int
+	if err := pool.QueryRow(ctx, "SELECT count(*) FROM pg_constraint WHERE conname = 'tags_project_id_name_key'").Scan(&plain); err != nil || plain != 0 {
+		t.Fatalf("redundant tags unique constraint still there: %d %v", plain, err)
+	}
+
 	q := sqlcgen.New(pool)
 	if _, err := q.GetSetting(ctx, "k"); !errors.Is(err, pgx.ErrNoRows) {
 		t.Fatalf("want ErrNoRows, got %v", err)
@@ -65,8 +72,11 @@ func TestMigrateAndQueries(t *testing.T) {
 	if err := store.MigrateDown(ctx, pool); err != nil {
 		t.Fatalf("down: %v", err)
 	}
-	if _, err := pool.Exec(ctx, "SELECT 1 FROM comments"); err == nil {
-		t.Fatal("comments should be gone after rolling back the latest migration")
+	if err := pool.QueryRow(ctx, "SELECT count(*) FROM pg_constraint WHERE conname = 'tags_project_id_name_key'").Scan(&plain); err != nil || plain != 1 {
+		t.Fatalf("rolling back the latest migration must restore the tags constraint: %d %v", plain, err)
+	}
+	if _, err := pool.Exec(ctx, "SELECT 1 FROM comments"); err != nil {
+		t.Fatalf("comments must stay applied: %v", err)
 	}
 	for _, tbl := range []string{"deliveries", "delivery_policies", "transports"} {
 		if _, err := pool.Exec(ctx, "SELECT 1 FROM "+tbl); err != nil {
