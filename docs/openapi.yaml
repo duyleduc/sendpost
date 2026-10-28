@@ -941,7 +941,7 @@ paths:
       description: |
         Answers as soon as at least `count` messages of the project match, or when `timeout` seconds
         have passed. Messages received before the call count too, `after_id` skips the ones already
-        seen. Always 200 once authorized: check `timed_out`. Matches are listed oldest first (at most 200).
+        seen. Always 200 once authorized (501 only on a server without an event bus): check `timed_out`. Matches are listed oldest first (at most 200).
 
         Run isolation: `X-Run-Id` (header) or `run` (query, same meaning, both allowed when equal)
         restricts the match to messages whose own `X-Run-Id` header has that value, or that carry a
@@ -965,6 +965,7 @@ paths:
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "404": { $ref: "#/components/responses/NotFound" }
+        "501": { description: "The server runs without an event bus, so it can not wait" }
 
   /projects/{pid}/messages/{mid}/extract:
     get:
