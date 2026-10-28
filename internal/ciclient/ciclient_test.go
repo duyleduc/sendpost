@@ -227,7 +227,7 @@ func TestTransportErrorDoesNotLeakToken(t *testing.T) {
 }
 
 func TestContextCancel(t *testing.T) {
-	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) { <-r.Context().Done() })
+	c := newTestClient(t, func(_ http.ResponseWriter, r *http.Request) { <-r.Context().Done() })
 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
 	if _, _, err := c.Wait(ctx, WaitParams{Count: 1, Timeout: 30 * time.Second}); err == nil {

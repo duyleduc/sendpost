@@ -136,7 +136,7 @@ func (s *server) waitMessages(w http.ResponseWriter, r *http.Request, c *call) {
 	for {
 		items, err := s.Messages.Match(r.Context(), c.scope, p.match)
 		if err != nil {
-			s.failWait(w, r, err)
+			s.fail(w, r, err)
 			return
 		}
 		if len(items) >= p.count {
@@ -182,16 +182,8 @@ func waitForEvent(r *http.Request, sub *events.Subscription, timer *time.Timer) 
 func (s *server) answerWait(w http.ResponseWriter, r *http.Request, c *call, p waitParams, timedOut bool) {
 	items, err := s.Messages.Match(r.Context(), c.scope, p.match)
 	if err != nil {
-		s.failWait(w, r, err)
+		s.fail(w, r, err)
 		return
 	}
 	writeJSON(w, http.StatusOK, waitResponse{Messages: items, TimedOut: timedOut && len(items) < p.count})
-}
-
-func (s *server) failWait(w http.ResponseWriter, r *http.Request, err error) {
-	if errors.Is(err, messages.ErrInvalidRun) {
-		writeError(w, http.StatusBadRequest, err.Error())
-		return
-	}
-	s.fail(w, r, err)
 }
