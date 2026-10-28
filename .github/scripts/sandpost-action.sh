@@ -52,9 +52,12 @@ if [ -s "$out" ] && command -v jq >/dev/null 2>&1; then
     } >>"$GITHUB_OUTPUT"
   else
     value="$(jq -r '.value // empty' "$out")"
-    # A one-time code is a secret for the log: mask it before anything prints it.
-    case "$value" in "" | http://* | https://* | mailto:*) ;; *) echo "::add-mask::$value" ;;
-    esac
+    # One-time codes are secrets for the log: mask the printed value and every
+    # code of the answer (the json output carries them all) before anything prints.
+    while IFS= read -r code; do
+      case "$code" in "" | http://* | https://* | mailto:*) ;; *) echo "::add-mask::$code" ;;
+      esac
+    done < <(jq -r '.value // empty, (.codes[]?.value // empty)' "$out")
     {
       echo "message-id=$(jq -r '.message_id // empty' "$out")"
       echo "value<<$delim"
