@@ -66,7 +66,8 @@ Hardening from the pre-release reviews and the 6.6 security pass:
 
 ### Known limitations
 
-- Helm chart, Prometheus metrics, load tests and the Playwright end-to-end suite (backlog 6.2, 6.3 partly, 6.5, 6.7) are not part of this release.
+- No Kubernetes or Helm support and no Prometheus metrics endpoint, by decision. Deployment is Docker, Compose and deb or rpm packages.
+- The load test measured the Mailpit-compatible free text search above target at 100k messages in one project (about 6 s p95). See backlog 6.5.
 - Running Mailpit's own client libraries against Sandpost (backlog 3.4) is only partly done.
 - Editing or deleting comments, mentions and notifications are not implemented.
 

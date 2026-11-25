@@ -73,6 +73,12 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
     stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "/sandpost", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     pids_limit: 512
 
 networks:

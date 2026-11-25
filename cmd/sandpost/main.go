@@ -27,6 +27,8 @@ Commands:
   admin            account recovery and user tasks (run "sandpost admin help")
   wait             wait for mail in a project (CI helper, talks to the API)
   extract          print a link or one-time code from a message (CI helper)
+  healthcheck      probe /readyz and exit 0 when ready (container healthcheck)
+  version          print the version
   help             show this help
 `
 
@@ -73,6 +75,11 @@ func run(ctx context.Context, e env, args []string) int {
 		err = runWait(ctx, e, args[1:])
 	case "extract":
 		err = runExtract(ctx, e, args[1:])
+	case "healthcheck":
+		err = runHealthcheck(ctx, e, args[1:])
+	case "version", "--version", "-v":
+		_, _ = fmt.Fprintf(e.stdout, "sandpost %s\n", version)
+		return exitOK
 	case "help", "-h", "--help":
 		_, _ = fmt.Fprint(e.stdout, usage)
 		return exitOK

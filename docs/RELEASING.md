@@ -47,7 +47,7 @@ cosign verify ghcr.io/sandpost-mail/sendpost:0.1.0 \
 
 ## Secrets and signing
 
-The workflow needs no secret beyond the automatic `GITHUB_TOKEN`. Archives and images are signed keyless: GitHub's OIDC token (`id-token: write`) and Sigstore issue a short-lived certificate bound to the workflow file, so there is no key to store or rotate. There are no deb, rpm or Homebrew packages yet, so no package signing key exists. If packages are added later (nfpm), store the GPG private key and passphrase as repository secrets in a protected `release` environment, never in the repository, and document the public key in `SECURITY.md`.
+The workflow needs no secret beyond the automatic `GITHUB_TOKEN`. Archives and images are signed keyless: GitHub's OIDC token (`id-token: write`) and Sigstore issue a short-lived certificate bound to the workflow file, so there is no key to store or rotate. The deb and rpm packages are signed with GPG only when the repository secrets `NFPM_GPG_KEY` (armored private key) and `NFPM_GPG_PASSPHRASE` exist, ideally in a protected `release` environment. Without them the packages are published unsigned and the workflow prints a notice. Publish the public key in `SECURITY.md` once a key exists.
 
 ## What is manual
 

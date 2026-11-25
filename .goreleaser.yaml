@@ -32,6 +32,8 @@ archives:
     files:
       - LICENSE
       - README.md
+      - THIRD_PARTY_NOTICES.md
+      - CHANGELOG.md
 
 nfpms:
   - id: packages

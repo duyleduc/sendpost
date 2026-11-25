@@ -112,6 +112,14 @@ Status (5.4 and 5.7): implemented, see ARCHITECTURE, M5 implementation notes: CL
 | 6.7 | E2E suite with Playwright against docker-compose | L |
 | 6.8 | v0.1.0 release: changelog, tags, release notes | S |
 
+Status (6.1, 6.2): implemented. Prod compose file, `.deb` and `.rpm` through nfpm with systemd units and an install test on Debian, Ubuntu, Rocky and Fedora (arm64 run locally, CI workflow `packages.yml` not yet run). `sandpost version` and `sandpost healthcheck` were added for the distroless container. Not verified: a real start under systemd, the amd64 install path, deb signature.
+
+Status (6.4): written in `docs/guides/`, snippets not executed.
+
+Status (6.5): `scripts/loadtest` (`make loadtest`). Ingest 905 msg/s, p95 23 ms. Native API reads at 100k messages under 40 ms p95. Migration 00010 fixed a severe slowdown in the Mailpit-compatible search filter (12 to 25 s down to about 270 ms). Open: Mailpit-compatible free text search is still about 6 s p95, and SMTP auth refuses more than 10 simultaneous connections from one IP.
+
+Status (6.7): Playwright suite in `e2e/`, `make e2e`, 8 tests pass locally. CI workflow `e2e.yml` not yet run.
+
 Status (6.6): done, see `THIRD_PARTY_NOTICES.md`. Review of auth, HTML preview, policy engine, secrets, logging and the SMTP listener found no CRITICAL issue; `go-smtp` was bumped for GO-2026-7029, `govulncheck`, `staticcheck` and `golangci-lint` are clean. Fixed: oversize login email keys pinning limiter memory, `go-smtp` GO-2026-7029. Open MEDIUM and LOW items: the per-account lockout lets anyone lock a known account for the window, API tokens have no expiry, `RELAY_DENY_CIDRS` is empty by default, `x/crypto` GO-2026-5932 (openpgp, not called, only a pseudo-version fixes it), `@sveltejs/kit` dev advisories (not applicable to the static SPA).
 
 Status (6.8): prepared, not published. `CHANGELOG.md` and `docs/RELEASING.md` exist, the tag is created by hand when the checklist is done.
