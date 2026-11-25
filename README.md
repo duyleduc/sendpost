@@ -4,6 +4,8 @@ Self-hosted email capture and safe delivery for development, staging and CI. One
 
 Status: early development. M1 (capture core) is done: apps send mail through authenticated SMTP and it is stored and streamed live. M2 (access control) is done: login, sessions, users, groups, project roles, API tokens and an audit log, with the whole native API behind them, and the web UI for login, administration, tokens and audit (see "Access control" below). M3 (Mailpit-compatible API) is implemented: tests written for Mailpit work against `/api/v1` with a project token (see "Mailpit-compatible API" below). Running real Mailpit client libraries against it is still to do. M4 (delivery policy) is implemented: optional outbound delivery through a per-project SMTP relay with an allowlist, redirect mode and manual release (see "Delivery policy" below).
 
+Guides for running and using Sandpost (quickstart, Docker and compose, packages, reverse proxy and TLS, CI, security model, operations): [docs/guides/](docs/guides/README.md).
+
 ## Quick start
 
 Requirements: Go (see `go.mod`), Docker, Node 22 or later for the web app.
