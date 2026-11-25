@@ -1,0 +1,57 @@
+name: packages
+
+# Builds the .deb and .rpm packages as a goreleaser snapshot and installs them
+# in clean containers (see deploy/packaging/test-install.sh).
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".goreleaser.yaml"
+      - "deploy/packaging/**"
+      - ".github/workflows/packages.yml"
+  pull_request:
+    paths:
+      - ".goreleaser.yaml"
+      - "deploy/packaging/**"
+      - ".github/workflows/packages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.ref }}
+  cancel-in-progress: true
+
+# Third-party actions are pinned by commit SHA; the trailing comment names the release.
+jobs:
+  install:
+    name: install on ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          distribution: goreleaser
+          version: v2.20.2
+          args: release --snapshot --clean
+      - name: Install the packages in clean containers
+        run: deploy/packaging/test-install.sh dist
