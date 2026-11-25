@@ -3,10 +3,10 @@ BIN := bin/sandpost
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMPOSE := docker compose -f deploy/docker-compose.yml --env-file deploy/.env
 
-.PHONY: help build test test-gate lint openapi migrate dev dev-nodb sqlc seed web web-dev web-check docker-build e2e clean
+.PHONY: help build test test-gate lint openapi migrate dev dev-nodb sqlc seed loadtest web web-dev web-check docker-build e2e clean
 
 help:
-	@echo "targets: build test lint openapi migrate dev dev-nodb sqlc seed web web-dev web-check docker-build e2e clean"
+	@echo "targets: build test lint openapi migrate dev dev-nodb sqlc seed loadtest web web-dev web-check docker-build e2e clean"
 
 # Build the UI and embed it (internal/webui/dist) in the binary.
 build: web
@@ -75,6 +75,12 @@ dev-nodb: deploy/.env web
 
 seed:
 	./scripts/seed.sh
+
+# Load test against a running instance (see scripts/loadtest/README.md). Not part of `make test`.
+# LOADTEST_ARGS passes flags, e.g. make loadtest LOADTEST_ARGS="-scenarios ingest -duration 60s".
+# Reads LOADTEST_BASE_URL, LOADTEST_SMTP_ADDR, LOADTEST_ADMIN_EMAIL, LOADTEST_ADMIN_PASSWORD, LOADTEST_DATABASE_URL.
+loadtest:
+	go run -tags loadtest ./scripts/loadtest $(LOADTEST_ARGS)
 
 docker-build:
 	docker build -f deploy/Dockerfile --build-arg VERSION=$(VERSION) -t sandpost:dev .

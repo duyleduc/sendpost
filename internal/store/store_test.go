@@ -86,11 +86,25 @@ func TestMigrateAndQueries(t *testing.T) {
 		t.Fatalf("got %q %v", got, err)
 	}
 
+	filterLang := func() string {
+		var lang string
+		if err := pool.QueryRow(ctx, "SELECT l.lanname FROM pg_proc p JOIN pg_language l ON l.oid = p.prolang WHERE p.proname = 'sp_filter_match'").Scan(&lang); err != nil {
+			t.Fatal(err)
+		}
+		return lang
+	}
+	if got := filterLang(); got != "plpgsql" {
+		t.Fatalf("sp_filter_match language %q after migrate up, want plpgsql", got)
+	}
+
 	if err := store.MigrateDown(ctx, pool); err != nil {
 		t.Fatalf("down: %v", err)
 	}
-	if _, err := pool.Exec(ctx, "SELECT actor_token_id FROM audit_log"); err == nil {
-		t.Fatal("audit_log.actor_token_id should be gone after rolling back the latest migration")
+	if got := filterLang(); got != "sql" {
+		t.Fatalf("sp_filter_match language %q after rolling back the latest migration, want sql", got)
+	}
+	if _, err := pool.Exec(ctx, "SELECT actor_token_id FROM audit_log"); err != nil {
+		t.Fatalf("audit_log.actor_token_id must stay after rolling back only the latest migration: %v", err)
 	}
 	for _, tbl := range []string{"comments", "deliveries", "delivery_policies", "transports"} {
 		if _, err := pool.Exec(ctx, "SELECT 1 FROM "+tbl); err != nil {
