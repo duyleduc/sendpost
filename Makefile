@@ -3,10 +3,10 @@ BIN := bin/sandpost
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
 COMPOSE := docker compose -f deploy/docker-compose.yml --env-file deploy/.env
 
-.PHONY: help build test test-gate lint openapi migrate dev dev-nodb sqlc seed web web-dev web-check docker-build clean
+.PHONY: help build test test-gate lint openapi migrate dev dev-nodb sqlc seed web web-dev web-check docker-build e2e clean
 
 help:
-	@echo "targets: build test lint openapi migrate dev dev-nodb sqlc seed web web-dev web-check docker-build clean"
+	@echo "targets: build test lint openapi migrate dev dev-nodb sqlc seed web web-dev web-check docker-build e2e clean"
 
 # Build the UI and embed it (internal/webui/dist) in the binary.
 build: web
@@ -78,6 +78,34 @@ seed:
 
 docker-build:
 	docker build -f deploy/Dockerfile --build-arg VERSION=$(VERSION) -t sandpost:dev .
+
+# Playwright E2E against a throwaway compose stack (own project name, volume, secrets and
+# ports, so it never touches `make dev` data or deploy/.env). The stack is always torn down,
+# with its logs saved to e2e/logs first. Host ports are free ones picked at start, set
+# E2E_HTTP_PORT, E2E_SMTP_PORT, E2E_PG_PORT to pin them. Extra Playwright arguments:
+# make e2e E2E_ARGS="--headed".
+E2E_ARGS ?=
+E2E_COMPOSE = docker compose -p sandpost-e2e -f deploy/docker-compose.yml
+
+e2e/node_modules: e2e/package-lock.json
+	cd e2e && npm ci
+	@touch e2e/node_modules
+
+e2e: e2e/node_modules
+	cd e2e && npx playwright install $${CI:+--with-deps} chromium
+	@set -eu; \
+	free_port() { node -e "const s=require('net').createServer().listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})"; }; \
+	E2E_HTTP_PORT="$${E2E_HTTP_PORT:-$$(free_port)}"; E2E_SMTP_PORT="$${E2E_SMTP_PORT:-$$(free_port)}"; \
+	E2E_PG_PORT="$${E2E_PG_PORT:-$$(free_port)}"; \
+	export SECRET_KEY="$$(openssl rand -hex 32)" POSTGRES_PASSWORD="$$(openssl rand -hex 8)" \
+	  HTTP_PORT="$$E2E_HTTP_PORT" SMTP_PORT="$$E2E_SMTP_PORT" POSTGRES_PORT="$$E2E_PG_PORT" \
+	  ADMIN_EMAIL=admin@e2e.test ADMIN_PASSWORD="bootstrap-$$(openssl rand -hex 8)"; \
+	export E2E_BASE_URL="http://localhost:$$E2E_HTTP_PORT" E2E_SMTP_PORT="$$E2E_SMTP_PORT" \
+	  E2E_ADMIN_EMAIL="$$ADMIN_EMAIL" E2E_ADMIN_PASSWORD="$$ADMIN_PASSWORD"; \
+	mkdir -p e2e/logs; \
+	trap '$(E2E_COMPOSE) logs --no-color > e2e/logs/stack.log 2>&1 || true; $(E2E_COMPOSE) down -v --remove-orphans' EXIT INT TERM; \
+	$(E2E_COMPOSE) up -d --build; \
+	(cd e2e && npx playwright test $(E2E_ARGS))
 
 clean:
 	rm -rf bin web/build web/.svelte-kit
