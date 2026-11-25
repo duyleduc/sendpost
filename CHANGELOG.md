@@ -57,11 +57,12 @@ M6, release readiness
 ### Security
 
 Hardening from the pre-release reviews and the 6.6 security pass:
+- Login throttling: the failed-login limiter key is bounded, so an oversize email can no longer pin memory in the limiter.
 - Authentication: `GET /info` requires auth, parallel login guesses are bounded, password changes and resets end other sessions and revoke tokens, and API token actions are attributed in the audit log.
 - SMTP listener: connection cap, in-flight memory budget, recipient and line limits, plain-text AUTH refused unless TLS is off, trusted proxy handling for client addresses.
 - Content serving: untrusted HTML is sandboxed by CSP and an iframe, only an allowlist of attachment types is shown inline, and everything else is an opaque download with `nosniff`.
 - Delivery: `RELAY_DENY_CIDRS` for relay targets, rate-limited connection tests, relay responses sanitised, relay passwords never logged.
-- Dependencies: `go-smtp` v0.25.1 (GO-2026-7029, unbounded memory in BDAT), `klauspost/compress` v1.20.2 and `moby/go-archive` v0.3.0, plus `vitest` 5 for the web tooling. `govulncheck` reports no reachable vulnerability.
+- Dependencies: `go-smtp` v0.25.1 (GO-2026-7029, a BDAT chunk lifted the command line limit), `klauspost/compress` v1.20.2 and `moby/go-archive` v0.3.0, plus `vitest` 5 for the web tooling. `govulncheck` reports no reachable vulnerability.
 
 ### Known limitations
 

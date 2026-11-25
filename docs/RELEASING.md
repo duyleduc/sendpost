@@ -6,10 +6,10 @@ A release is a `v*` tag pushed to GitHub. The tag triggers `.github/workflows/re
 
 1. `main` is green: CI, CodeQL and the `govulncheck` job.
 2. Run the gate locally: `make test-gate`, `make lint`, `make openapi`, `make web-check`, `cd web && npm test`.
-3. `govulncheck ./...` reports nothing, and `cd web && npm audit --omit=dev` reports nothing (the remaining dev-only advisories are listed in the 6.6 review notes).
-4. Dry run the build: `goreleaser release --snapshot --clean`. Check that every archive contains `LICENSE`, `THIRD_PARTY_NOTICES.md` and `CHANGELOG.md`.
+3. `govulncheck ./...` reports nothing reachable, and `cd web && npm audit` is triaged (`--omit=dev` is useless here: the lockfile marks every package as dev, including the UI runtime). The open `@sveltejs/kit` advisories cover form actions, `reroute`, remote functions, adapter-node and prerendering, none of which the static SPA uses (checked in `web/src`).
+4. Dry run the build: `goreleaser release --snapshot --clean`. Check that every archive contains `LICENSE`, `THIRD_PARTY_NOTICES.md` and `CHANGELOG.md` (needs the two `files:` entries in `.goreleaser.yaml`), and that the image has `/licenses/THIRD_PARTY_NOTICES.md`.
 5. If `go.mod` changed since the last release, regenerate the dependency table of `THIRD_PARTY_NOTICES.md` and check for a new license. River must stay unmodified at the version named there; if the version changed, update the notice.
-6. In `CHANGELOG.md`, rename the `Unreleased` content to the new version with today's date, add a fresh empty `Unreleased` section, and fix the compare links at the bottom.
+6. In `CHANGELOG.md`, for 0.1.0 replace `TBD` in the `[0.1.0]` heading with today's date. For later versions move the `Unreleased` content under a new dated version heading, and update the compare links at the bottom.
 7. Commit (`docs: prepare vX.Y.Z`) and merge through a pull request.
 
 ## Tag

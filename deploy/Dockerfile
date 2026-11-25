@@ -25,6 +25,8 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags 
 
 FROM gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 COPY --from=build /out/sandpost /sandpost
+# MIT and MPL-2.0 (River) notices travel with the binary.
+COPY LICENSE THIRD_PARTY_NOTICES.md /licenses/
 USER nonroot:nonroot
 EXPOSE 8080 1025
 ENTRYPOINT ["/sandpost"]
