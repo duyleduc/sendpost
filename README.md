@@ -26,7 +26,7 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up --build
 
 ## Configuration
 
-Environment variables, optionally preloaded from a `KEY=VALUE` file named by `SANDPOST_CONFIG_FILE` (environment wins over the file). In the file, values may be wrapped in single or double quotes (taken literally, no escapes), and `#` starts a comment at the start of a line, after a closing quote, or after a space in an unquoted value. A file holding `SECRET_KEY` or `ADMIN_PASSWORD` is refused when group or others can read it (`chmod 600`; for Kubernetes or Docker secret mounts set the mode to `0400`).
+Environment variables, optionally preloaded from a `KEY=VALUE` file named by `SANDPOST_CONFIG_FILE` (environment wins over the file). In the file, values may be wrapped in single or double quotes (taken literally, no escapes), and `#` starts a comment at the start of a line, after a closing quote, or after a space in an unquoted value. A file holding `SECRET_KEY` or `ADMIN_PASSWORD` is refused when group or others can read it (`chmod 600`; for Docker secret mounts set the mode to `0400`).
 
 | Variable | Required | Default | Notes |
 |---|---|---|---|

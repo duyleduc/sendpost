@@ -104,9 +104,9 @@ Status (5.4 and 5.7): implemented, see ARCHITECTURE, M5 implementation notes: CL
 | ID | Item | Size |
 |---|---|---|
 | 6.1 | Dockerfile (distroless, non-root), multi-arch image build and publish | M |
-| 6.2 | Helm chart: Deployment, SMTP TCP Service, Ingress, optional Postgres, ServiceMonitor, values docs | L |
-| 6.3 | Prometheus metrics, health endpoints, structured logging review | M |
-| 6.4 | Documentation site: quickstart, concepts, migration from Mailpit, Kubernetes, security model | L |
+| 6.2 | Linux packages: `.deb` and `.rpm` through GoReleaser nfpm (amd64, arm64), systemd unit, `/etc/sandpost/sandpost.env` (mode 0600), `sandpost` system user, migrate step on install or upgrade, signed packages, install test on Debian, Ubuntu and a RHEL clone (container based) | L |
+| 6.3 | Health endpoints and structured logging review (no metrics endpoint) | S |
+| 6.4 | Documentation site: quickstart, concepts, migration from Mailpit, Docker and Compose, packages (Debian, Ubuntu, RPM), reverse proxy and TLS, security model | L |
 | 6.5 | Load test (hundreds of messages per second, 100k messages per project listing) | M |
 | 6.6 | Security review pass (auth, HTML preview, policy engine, secrets) and dependency/license audit including River (MPL-2.0) notices | M |
 | 6.7 | E2E suite with Playwright against docker-compose | L |
@@ -122,4 +122,4 @@ Status (5.4 and 5.7): implemented, see ARCHITECTURE, M5 implementation notes: CL
 M0 first. After M1.1 to M1.4, UI work (1.9 to 1.11) and the SMTP and ingest work can run in parallel. M2 can start once M1 schema is stable. M3 and M4 are independent of each other once M2 is done. M5 depends on M1.7 and M3. M6 starts alongside M4.
 
 ## Out of backlog (post v1)
-Retention and quotas, OIDC/SSO, unauthenticated SMTP and CIDR routing, public share links, IMAP/POP3, per-environment redirect targets, language SDKs, WebSocket, blob store.
+Kubernetes and Helm chart (decided against: Docker, Compose and packages are the supported deployments), Retention and quotas, OIDC/SSO, unauthenticated SMTP and CIDR routing, public share links, IMAP/POP3, per-environment redirect targets, language SDKs, WebSocket, blob store.
