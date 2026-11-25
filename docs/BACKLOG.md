@@ -112,6 +112,10 @@ Status (5.4 and 5.7): implemented, see ARCHITECTURE, M5 implementation notes: CL
 | 6.7 | E2E suite with Playwright against docker-compose | L |
 | 6.8 | v0.1.0 release: changelog, tags, release notes | S |
 
+Status (6.6): done, see `THIRD_PARTY_NOTICES.md`. Review of auth, HTML preview, policy engine, secrets, logging and the SMTP listener found no CRITICAL issue; `go-smtp` was bumped for GO-2026-7029, `govulncheck`, `staticcheck` and `golangci-lint` are clean. Fixed: oversize login email keys pinning limiter memory, `go-smtp` GO-2026-7029. Open MEDIUM and LOW items: the per-account lockout lets anyone lock a known account for the window, API tokens have no expiry, `RELAY_DENY_CIDRS` is empty by default, `x/crypto` GO-2026-5932 (openpgp, not called, only a pseudo-version fixes it), `@sveltejs/kit` dev advisories (not applicable to the static SPA).
+
+Status (6.8): prepared, not published. `CHANGELOG.md` and `docs/RELEASING.md` exist, the tag is created by hand when the checklist is done.
+
 ## Cross-cutting rules
 - Every PR keeps 80 percent or more coverage on touched packages.
 - No handler queries project data without the scoped repository.

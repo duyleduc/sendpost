@@ -137,6 +137,25 @@ type sessionResponse struct {
 	ExpiresAt time.Time  `json:"expires_at"`
 }
 
+// maxAccountKeyBytes is the longest account name the login limiter stores,
+// the longest valid email address.
+const maxAccountKeyBytes = 254
+
+// oversizeAccountKey is the shared limiter key of every email too long to be
+// an account. The limiter keeps one entry per key for the whole window and
+// the key comes from an unauthenticated body, so it must stay small. The
+// shared bucket has no "@", so it can never collide with a real account.
+const oversizeAccountKey = "oversize"
+
+// accountKey is the per-account limiter key for the email of a login attempt.
+func accountKey(email string) string {
+	email = strings.TrimSpace(email)
+	if len(email) > maxAccountKeyBytes {
+		return oversizeAccountKey
+	}
+	return strings.ToLower(email)
+}
+
 func (s *server) login(w http.ResponseWriter, r *http.Request, _ *call) {
 	var in struct {
 		Email    string `json:"email"`
@@ -146,7 +165,7 @@ func (s *server) login(w http.ResponseWriter, r *http.Request, _ *call) {
 		return
 	}
 	ipKey := ratelimit.Key(clientIP(r, s.logins.trusted))
-	account := strings.ToLower(strings.TrimSpace(in.Email))
+	account := accountKey(in.Email)
 	// Reserving records the failure up front (released on success), so a
 	// burst of parallel guesses can not slip past the account limit.
 	accRes, ok := s.logins.account.Reserve(account)
