@@ -125,12 +125,15 @@ func deepCursor(ctx context.Context, e *env, n int) string {
 
 // scenarioQuery seeds the project and measures reads.
 func scenarioQuery(ctx context.Context, cfg *config, e *env) ([]Summary, []string, error) {
-	msg, err := seedProject(ctx, cfg, e)
-	if err != nil {
-		return nil, nil, err
+	var notes []string
+	if !cfg.skipSeed {
+		msg, err := seedProject(ctx, cfg, e)
+		if err != nil {
+			return nil, nil, err
+		}
+		fmt.Println(msg)
+		notes = append(notes, msg)
 	}
-	fmt.Println(msg)
-	notes := []string{msg}
 	n := cfg.seedCount
 
 	ids, err := sampleIDs(ctx, e, n, 200)

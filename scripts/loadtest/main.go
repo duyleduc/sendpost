@@ -46,6 +46,7 @@ type config struct {
 	probes       int
 	targetIngest float64
 	targetP95    time.Duration
+	skipSeed     bool
 	jsonOut      string
 	failOnMiss   bool
 }
@@ -86,6 +87,7 @@ func parseFlags(args []string) (*config, error) {
 	fs.IntVar(&c.probes, "probes", 50, "wait probes of the stream scenario")
 	fs.Float64Var(&c.targetIngest, "target-ingest", 200, "ingest target, messages per second")
 	fs.DurationVar(&c.targetP95, "target-p95", 500*time.Millisecond, "p95 target of every query operation")
+	fs.BoolVar(&c.skipSeed, "skip-seed", false, "query: do not seed, use the messages already in -project (seed-count must match their number)")
 	fs.StringVar(&c.jsonOut, "json", "", "also write the results as JSON to this file")
 	fs.BoolVar(&c.failOnMiss, "fail-on-miss", false, "exit 1 when a target is missed")
 	if err := fs.Parse(args); err != nil {
