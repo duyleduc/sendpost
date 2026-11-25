@@ -35,6 +35,20 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
+      # Optional .deb and .rpm signing. Without the NFPM_GPG_KEY secret (an ASCII armored
+      # private key) the packages are published unsigned. Nothing is stored in the repo.
+      - name: Prepare package signing key
+        env:
+          NFPM_GPG_KEY: ${{ secrets.NFPM_GPG_KEY }}
+        run: |
+          if [ -n "$NFPM_GPG_KEY" ]; then
+            umask 077
+            key="$RUNNER_TEMP/nfpm-signing.key"
+            printf '%s\n' "$NFPM_GPG_KEY" > "$key"
+            echo "NFPM_GPG_KEY_FILE=$key" >> "$GITHUB_ENV"
+          else
+            echo "::notice::NFPM_GPG_KEY is not set, the .deb and .rpm packages are not signed"
+          fi
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           distribution: goreleaser
@@ -43,6 +57,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           IMAGE_NAME: ${{ env.IMAGE_NAME }}
+          NFPM_PASSPHRASE: ${{ secrets.NFPM_GPG_PASSPHRASE }}
+      - name: Remove the package signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/nfpm-signing.key"
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-checksums: dist/checksums.txt
@@ -82,7 +100,8 @@ jobs:
           file: deploy/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
-          build-args: VERSION=${{ github.ref_name }}
+          # 1.2.3 without the v, the same string goreleaser stamps into the binaries.
+          build-args: VERSION=${{ steps.meta.outputs.version }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           provenance: mode=max

@@ -1,0 +1,41 @@
+[Unit]
+Description=Sandpost database migrations (sandpost migrate up)
+Documentation=https://github.com/sandpost-mail/sendpost
+Wants=network-online.target
+After=network-online.target postgresql.service
+ConditionPathExists=/etc/sandpost/sandpost.env
+
+# Not enabled and not a dependency of sandpost.service by default: start it by
+# hand after an install or upgrade (systemctl start sandpost-migrate). To migrate
+# before every start, add a drop-in (systemctl edit sandpost):
+#   [Unit]
+#   Requires=sandpost-migrate.service
+#   After=sandpost-migrate.service
+# Only do that on a single node.
+
+[Service]
+Type=oneshot
+User=sandpost
+Group=sandpost
+EnvironmentFile=/etc/sandpost/sandpost.env
+ExecStart=/usr/bin/sandpost migrate up
+TimeoutStartSec=15min
+UMask=0077
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
