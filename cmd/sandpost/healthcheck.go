@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -49,7 +50,7 @@ func runHealthcheck(ctx context.Context, e env, args []string) error {
 	fs.SetOutput(io.Discard)
 	url := fs.String("url", "", "")
 	if err := fs.Parse(args); err != nil {
-		if err == flag.ErrHelp {
+		if errors.Is(err, flag.ErrHelp) {
 			_, _ = fmt.Fprint(e.stdout, usageHealthcheck)
 			return nil
 		}

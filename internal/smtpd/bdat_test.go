@@ -2,6 +2,7 @@ package smtpd
 
 import (
 	"bufio"
+	"context"
 	"encoding/base64"
 	"net"
 	"strings"
@@ -18,7 +19,7 @@ func TestBDATChunkKeepsTheCommandLineLimit(t *testing.T) {
 	srv := newServer(t, Options{})
 	addr, _ := serveWith(t, srv)
 
-	conn, err := net.Dial("tcp", addr)
+	conn, err := (&net.Dialer{}).DialContext(context.Background(), "tcp", addr)
 	if err != nil {
 		t.Fatal(err)
 	}
