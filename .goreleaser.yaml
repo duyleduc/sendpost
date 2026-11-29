@@ -32,6 +32,54 @@ archives:
     files:
       - LICENSE
       - README.md
+      - THIRD_PARTY_NOTICES.md
+      - CHANGELOG.md
+
+nfpms:
+  - id: packages
+    package_name: sandpost
+    ids: [sandpost]
+    vendor: Sandpost
+    homepage: https://github.com/sandpost-mail/sendpost
+    maintainer: Sandpost maintainers <sandpost-mail@users.noreply.github.com>
+    description: Multi-project mail sandbox with SMTP capture, web UI and API.
+    license: MIT
+    formats: [deb, rpm]
+    bindir: /usr/bin
+    suggests: [postgresql]
+    contents:
+      - src: deploy/packaging/sandpost.service
+        dst: /usr/lib/systemd/system/sandpost.service
+        file_info: {mode: 0644}
+      - src: deploy/packaging/sandpost-migrate.service
+        dst: /usr/lib/systemd/system/sandpost-migrate.service
+        file_info: {mode: 0644}
+      # Owned by the service user and 0600: sandpost refuses a config file with
+      # SECRET_KEY that group or others can read. noreplace keeps local edits.
+      - src: deploy/packaging/sandpost.env.default
+        dst: /etc/sandpost/sandpost.env
+        type: config|noreplace
+        file_info: {mode: 0600, owner: sandpost, group: sandpost}
+      - dst: /etc/sandpost
+        type: dir
+        file_info: {mode: 0750, owner: root, group: sandpost}
+      - src: LICENSE
+        dst: /usr/share/doc/sandpost/LICENSE
+        file_info: {mode: 0644}
+    scripts:
+      preinstall: deploy/packaging/preinstall.sh
+      postinstall: deploy/packaging/postinstall.sh
+      preremove: deploy/packaging/preremove.sh
+      postremove: deploy/packaging/postremove.sh
+    # Optional signing. With NFPM_GPG_KEY_FILE unset the key path renders empty
+    # and the packages are left unsigned. release.yml writes the key from the
+    # NFPM_GPG_KEY secret and passes NFPM_PASSPHRASE (secret NFPM_GPG_PASSPHRASE).
+    rpm:
+      signature:
+        key_file: '{{ if index .Env "NFPM_GPG_KEY_FILE" }}{{ .Env.NFPM_GPG_KEY_FILE }}{{ end }}'
+    deb:
+      signature:
+        key_file: '{{ if index .Env "NFPM_GPG_KEY_FILE" }}{{ .Env.NFPM_GPG_KEY_FILE }}{{ end }}'
 
 checksum:
   name_template: checksums.txt

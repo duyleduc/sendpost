@@ -1,0 +1,19 @@
+{
+  "name": "sandpost-e2e",
+  "private": true,
+  "description": "Playwright end-to-end suite, run against the docker compose stack (make e2e).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.19.1",
+    "@types/nodemailer": "8.0.2",
+    "nodemailer": "10.6.1",
+    "typescript": "5.9.3"
+  }
+}

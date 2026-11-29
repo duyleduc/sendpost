@@ -4,6 +4,8 @@ Self-hosted email capture and safe delivery for development, staging and CI. One
 
 Status: early development. M1 (capture core) is done: apps send mail through authenticated SMTP and it is stored and streamed live. M2 (access control) is done: login, sessions, users, groups, project roles, API tokens and an audit log, with the whole native API behind them, and the web UI for login, administration, tokens and audit (see "Access control" below). M3 (Mailpit-compatible API) is implemented: tests written for Mailpit work against `/api/v1` with a project token (see "Mailpit-compatible API" below). Running real Mailpit client libraries against it is still to do. M4 (delivery policy) is implemented: optional outbound delivery through a per-project SMTP relay with an allowlist, redirect mode and manual release (see "Delivery policy" below).
 
+Guides for running and using Sandpost (quickstart, Docker and compose, packages, reverse proxy and TLS, CI, security model, operations): [docs/guides/](docs/guides/README.md).
+
 ## Quick start
 
 Requirements: Go (see `go.mod`), Docker, Node 22 or later for the web app.
@@ -26,7 +28,7 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up --build
 
 ## Configuration
 
-Environment variables, optionally preloaded from a `KEY=VALUE` file named by `SANDPOST_CONFIG_FILE` (environment wins over the file). In the file, values may be wrapped in single or double quotes (taken literally, no escapes), and `#` starts a comment at the start of a line, after a closing quote, or after a space in an unquoted value. A file holding `SECRET_KEY` or `ADMIN_PASSWORD` is refused when group or others can read it (`chmod 600`; for Kubernetes or Docker secret mounts set the mode to `0400`).
+Environment variables, optionally preloaded from a `KEY=VALUE` file named by `SANDPOST_CONFIG_FILE` (environment wins over the file). In the file, values may be wrapped in single or double quotes (taken literally, no escapes), and `#` starts a comment at the start of a line, after a closing quote, or after a space in an unquoted value. A file holding `SECRET_KEY` or `ADMIN_PASSWORD` is refused when group or others can read it (`chmod 600`; for Docker secret mounts set the mode to `0400`).
 
 | Variable | Required | Default | Notes |
 |---|---|---|---|

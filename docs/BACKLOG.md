@@ -104,13 +104,25 @@ Status (5.4 and 5.7): implemented, see ARCHITECTURE, M5 implementation notes: CL
 | ID | Item | Size |
 |---|---|---|
 | 6.1 | Dockerfile (distroless, non-root), multi-arch image build and publish | M |
-| 6.2 | Helm chart: Deployment, SMTP TCP Service, Ingress, optional Postgres, ServiceMonitor, values docs | L |
-| 6.3 | Prometheus metrics, health endpoints, structured logging review | M |
-| 6.4 | Documentation site: quickstart, concepts, migration from Mailpit, Kubernetes, security model | L |
+| 6.2 | Linux packages: `.deb` and `.rpm` through GoReleaser nfpm (amd64, arm64), systemd unit, `/etc/sandpost/sandpost.env` (mode 0600), `sandpost` system user, migrate step on install or upgrade, signed packages, install test on Debian, Ubuntu and a RHEL clone (container based) | L |
+| 6.3 | Health endpoints and structured logging review (no metrics endpoint) | S |
+| 6.4 | Documentation site: quickstart, concepts, migration from Mailpit, Docker and Compose, packages (Debian, Ubuntu, RPM), reverse proxy and TLS, security model | L |
 | 6.5 | Load test (hundreds of messages per second, 100k messages per project listing) | M |
 | 6.6 | Security review pass (auth, HTML preview, policy engine, secrets) and dependency/license audit including River (MPL-2.0) notices | M |
 | 6.7 | E2E suite with Playwright against docker-compose | L |
 | 6.8 | v0.1.0 release: changelog, tags, release notes | S |
+
+Status (6.1, 6.2): implemented. Prod compose file, `.deb` and `.rpm` through nfpm with systemd units and an install test on Debian, Ubuntu, Rocky and Fedora (arm64 run locally, CI workflow `packages.yml` not yet run). `sandpost version` and `sandpost healthcheck` were added for the distroless container. Not verified: a real start under systemd, the amd64 install path, deb signature.
+
+Status (6.4): written in `docs/guides/`, snippets not executed.
+
+Status (6.5): `scripts/loadtest` (`make loadtest`). Ingest 905 msg/s, p95 23 ms. Native API reads at 100k messages under 40 ms p95. Migration 00010 fixed a severe slowdown in the Mailpit-compatible search filter (12 to 25 s down to about 270 ms). Open: Mailpit-compatible free text search is still about 6 s p95, and SMTP auth refuses more than 10 simultaneous connections from one IP.
+
+Status (6.7): Playwright suite in `e2e/`, `make e2e`, 8 tests pass locally. CI workflow `e2e.yml` not yet run.
+
+Status (6.6): done, see `THIRD_PARTY_NOTICES.md`. Review of auth, HTML preview, policy engine, secrets, logging and the SMTP listener found no CRITICAL issue; `go-smtp` was bumped for GO-2026-7029, `govulncheck`, `staticcheck` and `golangci-lint` are clean. Fixed: oversize login email keys pinning limiter memory, `go-smtp` GO-2026-7029. Open MEDIUM and LOW items: the per-account lockout lets anyone lock a known account for the window, API tokens have no expiry, `RELAY_DENY_CIDRS` is empty by default, `x/crypto` GO-2026-5932 (openpgp, not called, only a pseudo-version fixes it), `@sveltejs/kit` dev advisories (not applicable to the static SPA).
+
+Status (6.8): prepared, not published. `CHANGELOG.md` and `docs/RELEASING.md` exist, the tag is created by hand when the checklist is done.
 
 ## Cross-cutting rules
 - Every PR keeps 80 percent or more coverage on touched packages.
@@ -122,4 +134,4 @@ Status (5.4 and 5.7): implemented, see ARCHITECTURE, M5 implementation notes: CL
 M0 first. After M1.1 to M1.4, UI work (1.9 to 1.11) and the SMTP and ingest work can run in parallel. M2 can start once M1 schema is stable. M3 and M4 are independent of each other once M2 is done. M5 depends on M1.7 and M3. M6 starts alongside M4.
 
 ## Out of backlog (post v1)
-Retention and quotas, OIDC/SSO, unauthenticated SMTP and CIDR routing, public share links, IMAP/POP3, per-environment redirect targets, language SDKs, WebSocket, blob store.
+Kubernetes and Helm chart (decided against: Docker, Compose and packages are the supported deployments), Retention and quotas, OIDC/SSO, unauthenticated SMTP and CIDR routing, public share links, IMAP/POP3, per-environment redirect targets, language SDKs, WebSocket, blob store.

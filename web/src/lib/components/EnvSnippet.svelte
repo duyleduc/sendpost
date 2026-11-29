@@ -13,7 +13,7 @@
 </script>
 
 <div class="snippet">
-  <pre class="block mono">{text}</pre>
+  <pre class="block mono" data-testid="env-snippet">{text}</pre>
   <CopyButton {text} label="Copy snippet" />
 </div>
 

@@ -27,7 +27,7 @@ Companion to [PRD.md](./PRD.md). Stack: Go, Svelte, Postgres. One binary, statel
                      +-----------+
 ```
 
-All instances run all components. Scaling is adding replicas behind a TCP load balancer for SMTP and an HTTP ingress for the UI and API.
+All instances run all components. Scaling is adding instances behind a TCP load balancer for SMTP and a reverse proxy for the UI and API.
 
 ## 2. Components
 
@@ -337,8 +337,8 @@ Notes:
 - Required config: `DATABASE_URL`, `SECRET_KEY`, `SMTP_LISTEN`, `HTTP_LISTEN`, TLS cert paths (optional), `ADMIN_EMAIL`/`ADMIN_PASSWORD` for first boot bootstrap.
 - Migrations are not run by `serve`: apply them with `sandpost migrate up` (in Compose, the one-shot `migrate` service the app depends on) before starting a new version. `serve` checks at start that every embedded migration, goose and River, is applied, and exits with "run `sandpost migrate up`" when the schema is behind.
 - Shutdown (SIGINT/SIGTERM): SSE streams and long-poll waits end at once, other HTTP requests get up to 15s to finish, SMTP sessions 10s, running delivery jobs up to 20s (River cancels them after its soft stop timeout). A second signal exits immediately.
-- Helm chart (planned): Deployment, a Service of type `LoadBalancer` or `NodePort` for SMTP (TCP, not HTTP ingress), Ingress for HTTP, optional bundled Postgres for demos.
-- Health: `/healthz`, `/readyz`. There is no `/metrics` endpoint yet; operational signals come from the structured logs.
+- Packages (planned, backlog 6.2): `.deb` and `.rpm` built with GoReleaser nfpm. They install the binary, a systemd unit running as a `sandpost` user, and `/etc/sandpost/sandpost.env` (mode 0600, read through `SANDPOST_CONFIG_FILE`). Postgres stays external. Kubernetes and Helm are not supported.
+- Health: `/healthz`, `/readyz`. There is no `/metrics` endpoint and none is planned for v1; operational signals come from the structured logs.
 
 ## 6. Repository layout (proposal)
 
@@ -356,11 +356,11 @@ internal/api/compat_*  Mailpit-compatible handlers (in the api package, not a se
 internal/events/       LISTEN/NOTIFY fan-out, SSE
 internal/store/        sqlc queries, migrations
 web/                   SvelteKit app
-deploy/                Dockerfile, compose, helm chart
+deploy/                Dockerfile, compose, systemd unit and package files
 docs/
 ```
 
-Libraries: `go-smtp`, `enmime`, `chi`, `pgx`, `sqlc`, `goose` or `atlas`, `River`, `argon2` (login passwords), `slog`, Prometheus client.
+Libraries: `go-smtp`, `enmime`, `chi`, `pgx`, `sqlc`, `goose` or `atlas`, `River`, `argon2` (login passwords), `slog`.
 
 Module path: `github.com/sandpost-mail/sandpost` (GitHub organization `sandpost-mail`).
 

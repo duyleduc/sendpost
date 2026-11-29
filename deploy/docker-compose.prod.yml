@@ -1,0 +1,88 @@
+# Production oriented stack: Postgres, a one-shot migration, and the app from the
+# published image. Secrets come from an env file, nothing is baked in.
+#
+#   cp deploy/prod.env.example deploy/prod.env   # fill POSTGRES_PASSWORD, SECRET_KEY, pin SANDPOST_VERSION
+#   chmod 600 deploy/prod.env
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/prod.env up -d
+#
+# Upgrade: bump SANDPOST_VERSION, then run the same `up -d`. The migrate service
+# runs first and the app only starts once it exited with 0 (serve never migrates).
+# To build locally instead of pulling: SANDPOST_IMAGE=sandpost SANDPOST_VERSION=dev
+# after `make docker-build`.
+#
+# The app container has no shell or curl (distroless), so it has no Docker
+# healthcheck. Probe GET /readyz from your proxy or monitoring instead.
+name: sandpost
+
+x-app: &app
+  image: ${SANDPOST_IMAGE:-ghcr.io/sandpost-mail/sendpost}:${SANDPOST_VERSION:?pin SANDPOST_VERSION, see deploy/prod.env.example}
+  environment: &app-env
+    DATABASE_URL: postgres://sandpost:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/sandpost?sslmode=disable
+    SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY (openssl rand -hex 32)}
+    HTTP_LISTEN: ":8080"
+    SMTP_LISTEN: ":1025"
+    LOG_FORMAT: ${LOG_FORMAT:-json}
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [backend]
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:e5d2edd28b1f8d40a0a6c0c9cdc545b19b56a0d5d88f94bc11a97d970d4700d0
+    environment:
+      POSTGRES_USER: sandpost
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: sandpost
+    # No published port: only the app reaches Postgres, over the private network.
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sandpost -d sandpost"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks: [backend]
+
+  migrate:
+    <<: *app
+    command: ["migrate", "up"]
+    environment: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    <<: *app
+    command: ["serve"]
+    environment: *app-env
+    ports:
+      - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8080}:8080"
+      - "${SMTP_BIND:-127.0.0.1}:${SMTP_PORT:-1025}:1025"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "/sandpost", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    pids_limit: 512
+
+networks:
+  backend:
+
+volumes:
+  pgdata:

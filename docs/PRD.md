@@ -76,7 +76,8 @@ Rules:
 ### 4.7 Deployment
 - Single Go binary with the Svelte UI embedded.
 - Docker image and docker-compose example.
-- Helm chart. SMTP exposed as a TCP service.
+- Linux packages (`.deb` for Debian and Ubuntu, `.rpm` for RHEL, Fedora and derivatives) with a systemd unit, a config file and a dedicated user, built from the same release.
+- Plain binary archives for other setups. No Kubernetes or Helm support in v1: Docker, Compose and packages cover the target users.
 - Postgres as the only external dependency.
 
 ## 5. Out of scope for v1
@@ -94,7 +95,7 @@ Rules:
 - Isolation: a project's data is only reachable with its credentials or a user holding a role on it. Enforced in the data access layer and tested.
 - Secure defaults: argon2id for login passwords, server-generated SMTP secrets and API tokens stored as keyed HMAC, secrets never logged.
 - Performance target: ingest hundreds of messages per second on a modest instance. Message list responsive with 100k messages per project.
-- Observability: structured logs, Prometheus metrics, health endpoints.
+- Observability: structured logs and health endpoints. No metrics endpoint in v1.
 
 ## 7. Risks and open questions
 - **Accidental real delivery** through the policy feature. Mitigation: off by default, fail closed, tests, clear UI warnings.
@@ -110,4 +111,4 @@ Rules:
 3. Mailpit-compatible API and search.
 4. Delivery policy and release.
 5. CI helpers, Action, collaboration features.
-6. Helm chart, docs, first public release.
+6. Packages (deb, rpm), Docker and Compose deployment, docs, first public release.
