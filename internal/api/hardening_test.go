@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func userID(t *testing.T, w *world, email string) int64 {

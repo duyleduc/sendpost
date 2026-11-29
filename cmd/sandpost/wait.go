@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/sandpost-mail/sandpost/internal/ciclient"
+	"github.com/duyleduc/sendpost/internal/ciclient"
 )
 
 const usageWait = `Usage: sandpost wait [options]

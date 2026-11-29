@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/api"
 )
 
 type pinger func(context.Context) error

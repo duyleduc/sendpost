@@ -8,8 +8,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // faultyDB wraps a real TxBeginner so the hook savepoint can fail to roll

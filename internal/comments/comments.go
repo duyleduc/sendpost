@@ -18,13 +18,13 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/sandpost-mail/sandpost/internal/audit"
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/events"
-	"github.com/sandpost-mail/sandpost/internal/messages"
-	pagination "github.com/sandpost-mail/sandpost/internal/page"
-	"github.com/sandpost-mail/sandpost/internal/store"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/audit"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/events"
+	"github.com/duyleduc/sendpost/internal/messages"
+	pagination "github.com/duyleduc/sendpost/internal/page"
+	"github.com/duyleduc/sendpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // Limits.

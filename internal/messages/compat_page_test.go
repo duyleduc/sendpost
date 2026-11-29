@@ -11,10 +11,10 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/messages"
-	"github.com/sandpost-mail/sandpost/internal/search"
-	"github.com/sandpost-mail/sandpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/store"
 )
 
 func TestListPage(t *testing.T) {

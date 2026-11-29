@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz"
 )
 
 // access says what a route requires. Every native API route is declared in

@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/sandpost-mail/sandpost/internal/config"
-	"github.com/sandpost-mail/sandpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/config"
+	"github.com/duyleduc/sendpost/internal/store"
 )
 
 const usageMigrate = `Usage: sandpost migrate [up|down|status]

@@ -9,11 +9,11 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/sandpost-mail/sandpost/internal/auth"
-	"github.com/sandpost-mail/sandpost/internal/secrets"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
-	"github.com/sandpost-mail/sandpost/internal/tokens"
-	"github.com/sandpost-mail/sandpost/internal/users"
+	"github.com/duyleduc/sendpost/internal/auth"
+	"github.com/duyleduc/sendpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/tokens"
+	"github.com/duyleduc/sendpost/internal/users"
 )
 
 const secretKey = "0123456789abcdef0123456789abcdef"

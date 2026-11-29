@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"text/tabwriter"
 
-	"github.com/sandpost-mail/sandpost/internal/users"
+	"github.com/duyleduc/sendpost/internal/users"
 )
 
 const ( //nolint:gosec // usage strings, not credentials

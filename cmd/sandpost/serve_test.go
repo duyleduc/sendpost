@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/config"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/config"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // served is a `sandpost serve` running in the background on ports chosen by

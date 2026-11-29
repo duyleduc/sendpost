@@ -11,7 +11,7 @@ import (
 	"github.com/emersion/go-sasl"
 	"github.com/emersion/go-smtp"
 
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 const (

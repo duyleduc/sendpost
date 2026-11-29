@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/messages"
 )
 
 type waitResult struct {

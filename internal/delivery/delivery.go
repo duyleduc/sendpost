@@ -19,9 +19,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/sandpost-mail/sandpost/internal/secrets"
-	"github.com/sandpost-mail/sandpost/internal/store"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // Domain errors.

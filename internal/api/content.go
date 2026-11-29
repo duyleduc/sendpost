@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sandpost-mail/sandpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/messages"
 )
 
 // Untrusted mail content is served by both API surfaces with the rules below,

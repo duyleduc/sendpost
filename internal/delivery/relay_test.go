@@ -14,9 +14,9 @@ import (
 
 	"github.com/emersion/go-smtp"
 
-	"github.com/sandpost-mail/sandpost/internal/delivery"
-	"github.com/sandpost-mail/sandpost/internal/policy"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/delivery"
+	"github.com/duyleduc/sendpost/internal/policy"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 const rawMail = "From: App <app@example.test>\r\nTo: a@corp.example\r\nSubject: hello\r\n\r\nbody\r\n"

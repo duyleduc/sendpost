@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/delivery"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/delivery"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func ptr(s string) *string { return &s }

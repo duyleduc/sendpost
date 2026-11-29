@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/delivery"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/delivery"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 const relayPassword = "relay-secret-pw-123" //nolint:gosec // test value

@@ -8,10 +8,10 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/events"
-	"github.com/sandpost-mail/sandpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/events"
+	"github.com/duyleduc/sendpost/internal/messages"
 )
 
 // fakeFeed is a subscription driven by the test.

@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/tokens"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/tokens"
 )
 
 // compatMaxBody bounds the JSON body of the compat write endpoints (id lists).

@@ -13,7 +13,7 @@ import (
 	"github.com/emersion/go-sasl"
 	"github.com/emersion/go-smtp"
 
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 const relayMsg = "Subject: hi\r\n\r\nbody\r\n"

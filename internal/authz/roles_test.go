@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz"
 )
 
 // TestMatrix is the authorization matrix of docs/ARCHITECTURE.md section 2.5.

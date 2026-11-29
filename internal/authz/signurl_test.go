@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/secrets"
 )
 
 func TestSignedGrant(t *testing.T) {

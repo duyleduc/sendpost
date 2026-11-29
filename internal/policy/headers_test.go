@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/policy"
+	"github.com/duyleduc/sendpost/internal/policy"
 )
 
 // rewrite runs a message through a redirect evaluation (the engine path that

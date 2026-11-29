@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # ghcr.io/<owner>/<repo>, i.e. ghcr.io/sandpost-mail/sendpost.
+  # ghcr.io/<owner>/<repo>, i.e. ghcr.io/duyleduc/sendpost.
   IMAGE_NAME: ${{ github.repository }}
 
 # Third-party actions are pinned by commit SHA; the trailing comment names the release.

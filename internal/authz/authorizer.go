@@ -7,7 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // Errors returned by the Authorizer.

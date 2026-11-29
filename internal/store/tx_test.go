@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/store"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // TestInTxPanicReleasesConnection pins that a panic in fn rolls the

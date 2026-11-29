@@ -17,9 +17,9 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/sandpost-mail/sandpost/internal/events"
-	"github.com/sandpost-mail/sandpost/internal/store"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/events"
+	"github.com/duyleduc/sendpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // ErrProjectNotFound is returned when the target project does not exist.

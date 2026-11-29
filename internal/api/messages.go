@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/messages"
-	"github.com/sandpost-mail/sandpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/search"
 )
 
 // htmlCSP locks the preview down: no scripts, no forms, no network. Images

@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/sandpost-mail/sandpost/internal/users"
+	"github.com/duyleduc/sendpost/internal/users"
 )
 
 func (s *server) listUsers(w http.ResponseWriter, r *http.Request, _ *call) {

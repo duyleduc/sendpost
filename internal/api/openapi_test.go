@@ -11,7 +11,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/api"
 )
 
 // The OpenAPI document is written by hand and kept honest by this test, which

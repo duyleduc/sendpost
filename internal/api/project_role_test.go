@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // roleView is the part of a project the role tests look at.

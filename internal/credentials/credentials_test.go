@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/credentials"
-	"github.com/sandpost-mail/sandpost/internal/secrets"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/credentials"
+	"github.com/duyleduc/sendpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 const key = "0123456789abcdef0123456789abcdef"

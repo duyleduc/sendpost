@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/messages"
 )
 
 // The types below serialize to the JSON of Mailpit's API (see

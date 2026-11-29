@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func BenchmarkIngest(b *testing.B) {

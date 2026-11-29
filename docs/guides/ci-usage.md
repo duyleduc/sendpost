@@ -86,7 +86,7 @@ Set client timeouts above 120 seconds for the wait request, and do not let a pro
 
 ## GitHub Actions
 
-The repository root contains a composite action, `sandpost-mail/sendpost@main` (the repository name used by the release workflow). It builds the CLI from its own checkout, so the CLI always matches the action version. There is no release binary to download yet. It needs a Linux or macOS runner, and Go is installed through `actions/setup-go` with the version in the action's `go.mod`.
+The repository root contains a composite action, `duyleduc/sendpost@main` (the repository name used by the release workflow). It builds the CLI from its own checkout, so the CLI always matches the action version. There is no release binary to download yet. It needs a Linux or macOS runner, and Go is installed through `actions/setup-go` with the version in the action's `go.mod`.
 
 ```yaml
 jobs:
@@ -102,7 +102,7 @@ jobs:
       # Your test step. The application must send X-Run-Id with the value of
       # SANDPOST_RUN_ID, for example from the job environment.
       - run: ./run-tests.sh
-      - uses: sandpost-mail/sendpost@main
+      - uses: duyleduc/sendpost@main
         id: code
         with:
           command: extract

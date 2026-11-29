@@ -13,12 +13,12 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	pagination "github.com/sandpost-mail/sandpost/internal/page"
-	"github.com/sandpost-mail/sandpost/internal/search"
-	"github.com/sandpost-mail/sandpost/internal/store"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	pagination "github.com/duyleduc/sendpost/internal/page"
+	"github.com/duyleduc/sendpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // Page size bounds.

@@ -21,7 +21,7 @@ Modules of the River project linked into Sandpost, all v0.49.0 and MPL-2.0:
 - `github.com/riverqueue/river/rivershared`
 - `github.com/riverqueue/river/rivertype`
 
-The Source Code Form of these files is made available under the MPL-2.0 at the location above. MPL-2.0 is a file-level copyleft: it applies to River's own files only, not to Sandpost, which stays MIT. If you modify a River file and distribute the result, those modified files must be made available under the MPL-2.0. Sandpost's own source is at https://github.com/sandpost-mail/sandpost.
+The Source Code Form of these files is made available under the MPL-2.0 at the location above. MPL-2.0 is a file-level copyleft: it applies to River's own files only, not to Sandpost, which stays MIT. If you modify a River file and distribute the result, those modified files must be made available under the MPL-2.0. Sandpost's own source is at https://github.com/duyleduc/sendpost.
 
 ## Go modules in the Sandpost binary
 

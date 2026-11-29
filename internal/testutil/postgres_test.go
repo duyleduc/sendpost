@@ -9,7 +9,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/sandpost-mail/sandpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store"
 )
 
 func dbName(t *testing.T, dsn string) string {

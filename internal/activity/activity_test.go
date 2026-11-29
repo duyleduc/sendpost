@@ -5,11 +5,11 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/activity"
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/comments"
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/activity"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/comments"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func TestFeedIsScopedOrderedAndPaged(t *testing.T) {

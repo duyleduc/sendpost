@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/sandpost-mail/sandpost/internal/extract"
+	"github.com/duyleduc/sendpost/internal/extract"
 )
 
 // extractResponse is what a CI script needs out of one message: the links in

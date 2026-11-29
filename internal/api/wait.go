@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/events"
-	"github.com/sandpost-mail/sandpost/internal/messages"
-	"github.com/sandpost-mail/sandpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/events"
+	"github.com/duyleduc/sendpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/search"
 )
 
 // Wait endpoint limits.

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/sandpost-mail/sandpost/internal/ciclient"
+	"github.com/duyleduc/sendpost/internal/ciclient"
 )
 
 const usageExtract = `Usage: sandpost extract [options]

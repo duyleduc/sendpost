@@ -11,8 +11,8 @@ import (
 	"github.com/emersion/go-smtp"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/sandpost-mail/sandpost/internal/events"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/events"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // TestCIHelpersEndToEnd drives the real binary entry point against a real

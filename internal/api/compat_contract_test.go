@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/api"
 )
 
 // The compatible API is checked against two documents: the vendored Mailpit

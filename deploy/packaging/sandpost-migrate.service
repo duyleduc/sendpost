@@ -1,6 +1,6 @@
 [Unit]
 Description=Sandpost database migrations (sandpost migrate up)
-Documentation=https://github.com/sandpost-mail/sendpost
+Documentation=https://github.com/duyleduc/sendpost
 Wants=network-online.target
 After=network-online.target postgresql.service
 ConditionPathExists=/etc/sandpost/sandpost.env

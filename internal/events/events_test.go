@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func TestChannelRoundTrip(t *testing.T) {

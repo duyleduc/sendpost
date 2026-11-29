@@ -6,8 +6,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/sandpost-mail/sandpost/internal/passwords"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/passwords"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // User inserts a user with a placeholder password hash (nobody can log in

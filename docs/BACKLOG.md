@@ -7,7 +7,7 @@ Derived from [PRD.md](./PRD.md) and [ARCHITECTURE.md](./ARCHITECTURE.md). Each i
 | ID | Item | Size |
 |---|---|---|
 | 0.1 | Secure the name: register the domain (`.dev` or fallback), create the `sandpost-mail` GitHub org and repo, trademark search | S |
-| 0.2 | Repo bootstrap: Go module `github.com/sandpost-mail/sandpost`, MIT LICENSE, README stub, `.gitignore`, `CODE_OF_CONDUCT`, `CONTRIBUTING` | S |
+| 0.2 | Repo bootstrap: Go module `github.com/duyleduc/sendpost`, MIT LICENSE, README stub, `.gitignore`, `CODE_OF_CONDUCT`, `CONTRIBUTING` | S |
 | 0.3 | CI: GitHub Actions for lint (golangci-lint), `go test` with Postgres service, build, Svelte check | M |
 | 0.4 | Config loader (env vars plus optional file), `slog` logging, `serve`/`migrate`/`admin` subcommand skeleton | S |
 | 0.5 | Postgres setup: pgx pool, goose migrations, sqlc config, Testcontainers test helper | M |

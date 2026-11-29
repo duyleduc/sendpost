@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"sync"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz"
 )
 
 // maxStreamsPerPrincipal caps the concurrent SSE streams plus wait long polls

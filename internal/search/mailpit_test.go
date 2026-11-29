@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/search"
 )
 
 func TestParseMailpit(t *testing.T) {

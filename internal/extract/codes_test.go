@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/extract"
+	"github.com/duyleduc/sendpost/internal/extract"
 )
 
 func vals(cs []extract.Code) []string {

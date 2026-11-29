@@ -8,13 +8,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/credentials"
-	"github.com/sandpost-mail/sandpost/internal/projects"
-	"github.com/sandpost-mail/sandpost/internal/secrets"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/credentials"
+	"github.com/duyleduc/sendpost/internal/projects"
+	"github.com/duyleduc/sendpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // tenant holds the ids of everything that lives inside one project.

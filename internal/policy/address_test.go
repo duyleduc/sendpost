@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/policy"
+	"github.com/duyleduc/sendpost/internal/policy"
 )
 
 func TestParseAddress(t *testing.T) {

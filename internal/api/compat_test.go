@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/api"
 )
 
 // compatApp is a world whose project "one" holds four messages, oldest first:

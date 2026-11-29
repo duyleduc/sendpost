@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/activity"
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/comments"
+	"github.com/duyleduc/sendpost/internal/activity"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/comments"
 )
 
 func commentsPath(t tenant) string { return pp(t.pid, "/messages/%d/comments", t.mid) }

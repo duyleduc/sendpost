@@ -40,8 +40,8 @@ nfpms:
     package_name: sandpost
     ids: [sandpost]
     vendor: Sandpost
-    homepage: https://github.com/sandpost-mail/sendpost
-    maintainer: Sandpost maintainers <sandpost-mail@users.noreply.github.com>
+    homepage: https://github.com/duyleduc/sendpost
+    maintainer: Sandpost maintainers <duyleduc@users.noreply.github.com>
     description: Multi-project mail sandbox with SMTP capture, web UI and API.
     license: MIT
     formats: [deb, rpm]
@@ -112,6 +112,6 @@ release:
   # v1.2.0-rc.1 and similar are published as pre-releases.
   prerelease: auto
   footer: |
-    Container image: `ghcr.io/{{ envOrDefault "IMAGE_NAME" "sandpost-mail/sendpost" }}:{{ .Version }}`
+    Container image: `ghcr.io/{{ envOrDefault "IMAGE_NAME" "duyleduc/sendpost" }}:{{ .Version }}`
 
-    Verify a downloaded archive: `gh attestation verify <file> --repo {{ envOrDefault "GITHUB_REPOSITORY" "sandpost-mail/sendpost" }}`
+    Verify a downloaded archive: `gh attestation verify <file> --repo {{ envOrDefault "GITHUB_REPOSITORY" "duyleduc/sendpost" }}`

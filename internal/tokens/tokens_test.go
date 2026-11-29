@@ -6,12 +6,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/secrets"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
-	"github.com/sandpost-mail/sandpost/internal/tokens"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/tokens"
 )
 
 const secretKey = "0123456789abcdef0123456789abcdef"

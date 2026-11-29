@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/events"
+	"github.com/duyleduc/sendpost/internal/events"
 )
 
 const keepAliveInterval = 25 * time.Second

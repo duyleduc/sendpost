@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/delivery"
+	"github.com/duyleduc/sendpost/internal/delivery"
 )
 
 // scripted runs handle on every connection to a local port and closes the

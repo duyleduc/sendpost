@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/messages"
 )
 
 func TestParseAddress(t *testing.T) {

@@ -1,6 +1,6 @@
 [Unit]
 Description=Sandpost mail sandbox (SMTP and HTTP)
-Documentation=https://github.com/sandpost-mail/sendpost
+Documentation=https://github.com/duyleduc/sendpost
 Wants=network-online.target
 After=network-online.target postgresql.service
 # Do not start until /etc/sandpost/sandpost.env exists (it ships with the package).

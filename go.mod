@@ -1,4 +1,4 @@
-module github.com/sandpost-mail/sandpost
+module github.com/duyleduc/sendpost
 
 go 1.26.11
 

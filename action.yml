@@ -1,14 +1,14 @@
 name: Sandpost
 description: Wait for mail in a Sandpost project and extract verification links or one-time codes in CI.
-author: sandpost-mail
+author: duyleduc
 
 # Composite action. It builds the "sandpost" CLI from the action's own checkout
 # (so the CLI always matches the action ref) and adds it to PATH. There is no
 # release binary to download yet.
 #
-#   - uses: sandpost-mail/sendpost@main
+#   - uses: duyleduc/sendpost@main
 #     with: { command: install }          # sandpost on PATH for later steps
-#   - uses: sandpost-mail/sendpost@main
+#   - uses: duyleduc/sendpost@main
 #     id: code
 #     with:
 #       command: extract

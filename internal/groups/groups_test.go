@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/groups"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/groups"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func TestGroupCrud(t *testing.T) {

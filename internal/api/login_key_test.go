@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/ratelimit"
+	"github.com/duyleduc/sendpost/internal/ratelimit"
 )
 
 // TestAccountKeyIsBounded: the failed-login limiter keeps one entry per key

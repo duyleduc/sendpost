@@ -14,9 +14,9 @@ import (
 	"github.com/emersion/go-sasl"
 	"github.com/emersion/go-smtp"
 
-	"github.com/sandpost-mail/sandpost/internal/credentials"
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/ratelimit"
+	"github.com/duyleduc/sendpost/internal/credentials"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/ratelimit"
 )
 
 // serveWith starts srv on a loopback listener. The returned stop cancels the

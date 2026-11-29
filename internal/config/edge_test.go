@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/smtpd"
+	"github.com/duyleduc/sendpost/internal/smtpd"
 )
 
 func TestEdgeSettings(t *testing.T) {

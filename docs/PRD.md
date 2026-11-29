@@ -3,7 +3,7 @@
 Status: draft v0.1
 Name: Sandpost (pending domain and trademark checks)
 License: MIT
-Module path: github.com/sandpost-mail/sandpost
+Module path: github.com/duyleduc/sendpost
 
 ## 1. Problem
 

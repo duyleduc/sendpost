@@ -12,12 +12,12 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/messages"
-	"github.com/sandpost-mail/sandpost/internal/search"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 type env struct {

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/secrets"
 )
 
 const key = "0123456789abcdef0123456789abcdef"

@@ -25,7 +25,7 @@ Tags with a suffix (`v0.2.0-rc.1`) are published as pre-releases by GoReleaser. 
 ## What the workflow does
 
 - `binaries`: builds the UI, then GoReleaser builds Linux, macOS and Windows archives (amd64, arm64) and `checksums.txt`, and creates the GitHub Release with notes generated from commit messages (`feat`, `fix` and `perf` only). A build provenance attestation is signed over `checksums.txt`.
-- `image`: builds and pushes `ghcr.io/sandpost-mail/sendpost` for linux/amd64 and linux/arm64 with tags `X.Y.Z` and `X.Y` (and `X` from v1), with SBOM and provenance, signs it with keyless cosign and attaches a build provenance attestation.
+- `image`: builds and pushes `ghcr.io/duyleduc/sendpost` for linux/amd64 and linux/arm64 with tags `X.Y.Z` and `X.Y` (and `X` from v1), with SBOM and provenance, signs it with keyless cosign and attaches a build provenance attestation.
 
 ## After the workflow
 
@@ -33,12 +33,12 @@ Tags with a suffix (`v0.2.0-rc.1`) are published as pre-releases by GoReleaser. 
 2. Verify the supply chain exactly as users will (commands also in `SECURITY.md`):
 
 ```
-gh release download v0.1.0 --repo sandpost-mail/sendpost
-gh attestation verify sandpost_0.1.0_linux_amd64.tar.gz --repo sandpost-mail/sendpost
+gh release download v0.1.0 --repo duyleduc/sendpost
+gh attestation verify sandpost_0.1.0_linux_amd64.tar.gz --repo duyleduc/sendpost
 sha256sum -c checksums.txt --ignore-missing
-gh attestation verify oci://ghcr.io/sandpost-mail/sendpost:0.1.0 --repo sandpost-mail/sendpost
-cosign verify ghcr.io/sandpost-mail/sendpost:0.1.0 \
-  --certificate-identity-regexp '^https://github.com/sandpost-mail/sendpost/\.github/workflows/release\.yml@' \
+gh attestation verify oci://ghcr.io/duyleduc/sendpost:0.1.0 --repo duyleduc/sendpost
+cosign verify ghcr.io/duyleduc/sendpost:0.1.0 \
+  --certificate-identity-regexp '^https://github.com/duyleduc/sendpost/\.github/workflows/release\.yml@' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 

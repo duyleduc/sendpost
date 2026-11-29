@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"github.com/sandpost-mail/sandpost/internal/delivery"
+	"github.com/duyleduc/sendpost/internal/delivery"
 )
 
 // codeDeliveryBlocked is the error code of a release the policy engine refused.

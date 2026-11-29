@@ -17,7 +17,7 @@ jobs:
       SANDPOST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
-      - uses: sandpost-mail/sendpost@main   # pin a tag or commit once releases exist
+      - uses: duyleduc/sendpost@main   # pin a tag or commit once releases exist
         with:
           command: install
       - uses: actions/setup-python@v5

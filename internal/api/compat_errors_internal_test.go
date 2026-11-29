@@ -14,14 +14,14 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/authz/authztest"
-	"github.com/sandpost-mail/sandpost/internal/messages"
-	"github.com/sandpost-mail/sandpost/internal/policy"
-	"github.com/sandpost-mail/sandpost/internal/projects"
-	"github.com/sandpost-mail/sandpost/internal/search"
-	"github.com/sandpost-mail/sandpost/internal/store"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz/authztest"
+	"github.com/duyleduc/sendpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/policy"
+	"github.com/duyleduc/sendpost/internal/projects"
+	"github.com/duyleduc/sendpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // errDB is the error of failingDB.

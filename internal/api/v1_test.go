@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/api"
-	"github.com/sandpost-mail/sandpost/internal/credentials"
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/messages"
-	"github.com/sandpost-mail/sandpost/internal/projects"
+	"github.com/duyleduc/sendpost/internal/api"
+	"github.com/duyleduc/sendpost/internal/credentials"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/messages"
+	"github.com/duyleduc/sendpost/internal/projects"
 )
 
 func TestProjectsAndInfo(t *testing.T) {

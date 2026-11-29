@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/sandpost-mail/sandpost/internal/comments"
+	"github.com/duyleduc/sendpost/internal/comments"
 )
 
 // listComments serves GET .../messages/{mid}/comments, oldest first.

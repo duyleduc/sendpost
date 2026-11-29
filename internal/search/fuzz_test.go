@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/search"
 )
 
 // likeKinds are the Mailpit kinds whose value is an ILIKE pattern.

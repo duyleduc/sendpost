@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz"
 )
 
 // The Mailpit compatible API is served at /api/v1 (project tokens) and at

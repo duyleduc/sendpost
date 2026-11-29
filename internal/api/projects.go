@@ -3,8 +3,8 @@ package api
 import (
 	"net/http"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/projects"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/projects"
 )
 
 func (s *server) info(w http.ResponseWriter, _ *http.Request, _ *call) {

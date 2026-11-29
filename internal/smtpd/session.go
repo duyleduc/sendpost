@@ -12,9 +12,9 @@ import (
 	"github.com/emersion/go-smtp"
 	"golang.org/x/sync/semaphore"
 
-	"github.com/sandpost-mail/sandpost/internal/credentials"
-	"github.com/sandpost-mail/sandpost/internal/ingest"
-	"github.com/sandpost-mail/sandpost/internal/ratelimit"
+	"github.com/duyleduc/sendpost/internal/credentials"
+	"github.com/duyleduc/sendpost/internal/ingest"
+	"github.com/duyleduc/sendpost/internal/ratelimit"
 )
 
 var (

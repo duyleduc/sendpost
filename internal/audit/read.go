@@ -8,9 +8,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	pagination "github.com/sandpost-mail/sandpost/internal/page"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/authz"
+	pagination "github.com/duyleduc/sendpost/internal/page"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // Page size bounds.

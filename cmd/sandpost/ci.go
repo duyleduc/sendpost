@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/ciclient"
+	"github.com/duyleduc/sendpost/internal/ciclient"
 )
 
 // Exit codes of the CI commands (wait, extract). 0, 1 and 2 are shared with

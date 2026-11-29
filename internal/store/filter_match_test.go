@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // legacyFilterMatch returns the SQL function of migration 00005 under another

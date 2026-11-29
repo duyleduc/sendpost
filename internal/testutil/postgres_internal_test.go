@@ -6,7 +6,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/sandpost-mail/sandpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store"
 )
 
 // TestBuildTemplate runs the template build that ensureTemplate skips when an

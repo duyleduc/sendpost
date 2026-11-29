@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/page"
+	"github.com/duyleduc/sendpost/internal/page"
 )
 
 func TestClamp(t *testing.T) {

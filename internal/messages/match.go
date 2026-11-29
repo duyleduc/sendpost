@@ -8,10 +8,10 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	pagination "github.com/sandpost-mail/sandpost/internal/page"
-	"github.com/sandpost-mail/sandpost/internal/search"
-	"github.com/sandpost-mail/sandpost/internal/store/sqlcgen"
+	"github.com/duyleduc/sendpost/internal/authz"
+	pagination "github.com/duyleduc/sendpost/internal/page"
+	"github.com/duyleduc/sendpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/store/sqlcgen"
 )
 
 // MaxRunIDLength bounds a run id in bytes.

@@ -17,7 +17,7 @@ Build it from the repository root:
 docker build -f deploy/Dockerfile -t sandpost:local --build-arg VERSION=0.0.0-local .
 ```
 
-`VERSION` only sets the version reported in the startup log and in the UI. Releases are built by `.github/workflows/release.yml` when a `v*` tag is pushed. That workflow publishes a multi-arch image to `ghcr.io/sandpost-mail/sendpost` and signs it with cosign. No release has been tagged yet, so until one exists, build the image yourself. Once a release exists, the tag is the release version, for example `ghcr.io/sandpost-mail/sendpost:<version>`.
+`VERSION` only sets the version reported in the startup log and in the UI. Releases are built by `.github/workflows/release.yml` when a `v*` tag is pushed. That workflow publishes a multi-arch image to `ghcr.io/duyleduc/sendpost` and signs it with cosign. No release has been tagged yet, so until one exists, build the image yourself. Once a release exists, the tag is the release version, for example `ghcr.io/duyleduc/sendpost:<version>`.
 
 ## The compose stack
 

@@ -362,7 +362,7 @@ docs/
 
 Libraries: `go-smtp`, `enmime`, `chi`, `pgx`, `sqlc`, `goose` or `atlas`, `River`, `argon2` (login passwords), `slog`.
 
-Module path: `github.com/sandpost-mail/sandpost` (GitHub organization `sandpost-mail`).
+Module path: `github.com/duyleduc/sendpost` (GitHub user `duyleduc`).
 
 ## 7. Testing strategy
 - Unit: policy engine (table-driven, including fail-closed cases), parsing fixtures, authz matrix.
@@ -379,7 +379,7 @@ Resolved:
 3. Machine credentials (SMTP secrets, API tokens) are server-generated and stored as HMAC-SHA256. Argon2id is used only for human passwords. No verification cache.
 4. Sharing a message in v1 is a permalink that requires login and project access. There is no `share_links` table. Public signed links may come later as an opt-in per project.
 5. SSE only, no WebSocket.
-6. License: MIT. Module path: `github.com/sandpost-mail/sandpost`.
+6. License: MIT. Module path: `github.com/duyleduc/sendpost`.
 
 Still open:
 - Domain: `sandpost.dev` looks registered (see BACKLOG item 0.1), `sandpost.com` is registered. Pick a fallback (for example a different TLD) if `.dev` is not obtainable.

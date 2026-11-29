@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/auth"
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/ratelimit"
-	"github.com/sandpost-mail/sandpost/internal/users"
+	"github.com/duyleduc/sendpost/internal/auth"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/ratelimit"
+	"github.com/duyleduc/sendpost/internal/users"
 )
 
 const (

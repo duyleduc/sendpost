@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/policy"
+	"github.com/duyleduc/sendpost/internal/policy"
 )
 
 const rawMsg = "From: App <app@example.test>\r\nTo: Real <real@corp.example>, Other <other@elsewhere.test>\r\n" +

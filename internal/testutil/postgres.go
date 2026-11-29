@@ -18,7 +18,7 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/modules/postgres"
 
-	"github.com/sandpost-mail/sandpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/store"
 )
 
 const (

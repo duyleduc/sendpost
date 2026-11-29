@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/sandpost-mail/sandpost/internal/audit"
-	"github.com/sandpost-mail/sandpost/internal/config"
-	"github.com/sandpost-mail/sandpost/internal/store"
-	"github.com/sandpost-mail/sandpost/internal/users"
+	"github.com/duyleduc/sendpost/internal/audit"
+	"github.com/duyleduc/sendpost/internal/config"
+	"github.com/duyleduc/sendpost/internal/store"
+	"github.com/duyleduc/sendpost/internal/users"
 )
 
 // auditSourceCLI is recorded as "actor" in the audit detail of CLI changes.

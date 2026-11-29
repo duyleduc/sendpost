@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 // previewFixture is a message with an inline image in project one, and a

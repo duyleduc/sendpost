@@ -19,7 +19,7 @@ import (
 	"github.com/emersion/go-sasl"
 	"github.com/emersion/go-smtp"
 
-	"github.com/sandpost-mail/sandpost/internal/policy"
+	"github.com/duyleduc/sendpost/internal/policy"
 )
 
 // TLS modes of a transport.

@@ -11,7 +11,7 @@ First release. Set the date when the tag is cut (see `docs/RELEASING.md`). The s
 ### Added
 
 M0, project setup
-- Go module `github.com/sandpost-mail/sandpost`, MIT license, contribution and conduct files.
+- Go module `github.com/duyleduc/sendpost`, MIT license, contribution and conduct files.
 - Configuration from environment variables with an optional `KEY=VALUE` file, structured `slog` logging, and the `serve`, `migrate` and `admin` subcommands.
 - Postgres with pgx, goose migrations, sqlc and a Testcontainers test helper. docker-compose and Makefile for local development, and a seed script.
 
@@ -71,5 +71,5 @@ Hardening from the pre-release reviews and the 6.6 security pass:
 - Running Mailpit's own client libraries against Sandpost (backlog 3.4) is only partly done.
 - Editing or deleting comments, mentions and notifications are not implemented.
 
-[Unreleased]: https://github.com/sandpost-mail/sendpost/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/sandpost-mail/sendpost/releases/tag/v0.1.0
+[Unreleased]: https://github.com/duyleduc/sendpost/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/duyleduc/sendpost/releases/tag/v0.1.0

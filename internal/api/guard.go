@@ -6,10 +6,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/sandpost-mail/sandpost/internal/audit"
-	"github.com/sandpost-mail/sandpost/internal/auth"
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/tokens"
+	"github.com/duyleduc/sendpost/internal/audit"
+	"github.com/duyleduc/sendpost/internal/auth"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/tokens"
 )
 
 const (

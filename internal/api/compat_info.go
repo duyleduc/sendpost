@@ -3,7 +3,7 @@ package api
 import (
 	"net/http"
 
-	"github.com/sandpost-mail/sandpost/internal/search"
+	"github.com/duyleduc/sendpost/internal/search"
 )
 
 // compatInfo is GET /info. It describes the project's mailbox in the shape of

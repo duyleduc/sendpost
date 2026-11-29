@@ -7,9 +7,9 @@ import (
 
 	"github.com/emersion/go-smtp"
 
-	"github.com/sandpost-mail/sandpost/internal/delivery"
-	"github.com/sandpost-mail/sandpost/internal/secrets"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/delivery"
+	"github.com/duyleduc/sendpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func TestAllowModeDeliversOnlyAllowlisted(t *testing.T) {

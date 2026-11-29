@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/secrets"
+	"github.com/duyleduc/sendpost/internal/secrets"
 )
 
 // goldenSecretKey and the values below were recorded with the per-package

@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 const testKey = "0123456789abcdef0123456789abcdef"

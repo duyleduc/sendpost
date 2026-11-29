@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/testutil"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/testutil"
 )
 
 func TestEffectiveRole(t *testing.T) {

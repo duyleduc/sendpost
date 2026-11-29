@@ -3,8 +3,8 @@ package api
 import (
 	"net/http"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
-	"github.com/sandpost-mail/sandpost/internal/tokens"
+	"github.com/duyleduc/sendpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/tokens"
 )
 
 type tokenInput struct {

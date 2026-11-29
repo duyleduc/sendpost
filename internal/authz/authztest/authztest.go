@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/sandpost-mail/sandpost/internal/authz"
+	"github.com/duyleduc/sendpost/internal/authz"
 )
 
 // Scope returns an owner Scope on projectID without touching the database,
