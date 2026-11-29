@@ -8,9 +8,18 @@
   let current = $derived(page.params.id ?? '');
   let name = $derived(projects.items.find((p) => String(p.id) === current)?.name ?? '');
 
+  // Project-level pages that stay put when the project changes.
+  const KEEP_SECTIONS = ['settings', 'activity', 'audit'];
+
   function change(event: Event) {
     const value = (event.currentTarget as HTMLSelectElement).value;
-    goto(value === NEW ? '/projects/new' : `/projects/${value}`);
+    if (value === NEW) {
+      goto('/projects/new');
+      return;
+    }
+    const section = page.url.pathname.split('/')[3] ?? '';
+    const suffix = KEEP_SECTIONS.includes(section) ? `/${section}` : '';
+    goto(`/projects/${value}${suffix}`);
   }
 </script>
 
