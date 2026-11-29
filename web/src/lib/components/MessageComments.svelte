@@ -105,9 +105,12 @@
 
 <style>
   .thread { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
-  .thread li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 12px; }
+  .thread li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
   .meta { display: flex; gap: 8px; align-items: baseline; }
   .body { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  textarea { width: 100%; font: inherit; resize: vertical; }
+  textarea {
+    width: 100%; font: inherit; resize: vertical; padding: 8px 10px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  }
   .over { color: var(--danger, #b42318); }
 </style>

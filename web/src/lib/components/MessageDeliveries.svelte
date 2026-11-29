@@ -70,20 +70,23 @@
   {:else if rows.length === 0}
     <p class="muted">Nothing was sent for this message (capture only, or no policy applied).</p>
   {:else}
-    <table>
-      <thead><tr><th>Recipient</th><th>Kind</th><th>Status</th><th>Detail</th><th>Updated</th></tr></thead>
-      <tbody>
-        {#each rows as r (r.id)}
-          <tr>
-            <td class="mono wrap">{label(r)}</td>
-            <td>{kindText(r)}</td>
-            <td><span class="badge" class:danger={r.status === 'failed' || r.status === 'blocked'}>{statusText(r.status)}</span></td>
-            <td class="wrap">{r.error}{#if r.attempts > 1} <span class="muted">({r.attempts} attempts)</span>{/if}</td>
-            <td title={fullDate(r.updated_at)}>{relativeTime(r.updated_at)}</td>
-          </tr>
-        {/each}
-      </tbody>
-    </table>
+    <ul class="rows" aria-label="Deliveries">
+      {#each rows as r (r.id)}
+        <li>
+          <div class="r1">
+            <span class="mono wrap">{label(r)}</span>
+            <span class="badge" class:danger={r.status === 'failed' || r.status === 'blocked'}>{statusText(r.status)}</span>
+          </div>
+          <div class="muted r2">
+            <span>{kindText(r)}</span>
+            <span title={fullDate(r.updated_at)}>{relativeTime(r.updated_at)}</span>
+          </div>
+          {#if r.error || r.attempts > 1}
+            <div class="wrap detail">{r.error}{#if r.attempts > 1} <span class="muted">({r.attempts} attempts)</span>{/if}</div>
+          {/if}
+        </li>
+      {/each}
+    </ul>
   {/if}
 
   {#if canRelease}
@@ -103,5 +106,10 @@
 
 <style>
   .wrap { overflow-wrap: anywhere; }
+  .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .rows li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .r1 { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .r2 { display: flex; gap: 10px; font-size: 12.5px; }
+  .detail { font-size: 13px; }
   textarea.input { font-family: var(--mono); width: 100%; }
 </style>

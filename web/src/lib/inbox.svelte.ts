@@ -10,6 +10,8 @@ export class Inbox {
   query = $state('');
   loading = $state(false);
   done = $state(false);
+  /** True once the first page has been answered, so an empty list is known to be empty. */
+  loaded = $state(false);
   error = $state('');
   /** Ids that just arrived live, used to flash them briefly. */
   fresh = $state<number[]>([]);
@@ -36,7 +38,10 @@ export class Inbox {
     } catch (e) {
       if (gen === this.generation) this.error = errorMessage(e);
     } finally {
-      if (gen === this.generation) this.loading = false;
+      if (gen === this.generation) {
+        this.loading = false;
+        this.loaded = true;
+      }
     }
   }
 
