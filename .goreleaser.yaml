@@ -109,6 +109,9 @@ changelog:
       - Merge branch
 
 release:
+  # release-please creates the release (tag, notes from CHANGELOG.md); GoReleaser only
+  # attaches the artifacts and keeps those notes.
+  mode: keep-existing
   # v1.2.0-rc.1 and similar are published as pre-releases.
   prerelease: auto
   footer: |

@@ -1,5 +1,7 @@
 # Releasing Sandpost
 
+Versions follow [Semantic Versioning](https://semver.org/) and are computed from Conventional Commits by `.github/workflows/release-please.yml`: `feat` bumps minor, `fix` and `perf` bump patch, `!` or a `BREAKING CHANGE:` footer bumps major (minor while the version is 0.x). The workflow keeps a "chore(main): release X.Y.Z" pull request open. Merging it updates `CHANGELOG.md`, creates the `vX.Y.Z` tag and the GitHub Release. This needs the repository secret `RELEASE_PLEASE_TOKEN` (fine-grained PAT or GitHub App token, contents and pull-requests write), because a tag created with `GITHUB_TOKEN` does not trigger other workflows. Manual tagging below remains possible but must use a strict `vMAJOR.MINOR.PATCH[-prerelease]` name.
+
 A release is a `v*` tag pushed to GitHub. The tag triggers `.github/workflows/release.yml`, which builds, publishes and attests everything. Nothing is published from a laptop.
 
 ## Before the tag

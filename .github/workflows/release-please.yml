@@ -1,0 +1,30 @@
+name: release-please
+
+# Computes the next semantic version from Conventional Commits on main (feat = minor,
+# fix = patch, "!" or BREAKING CHANGE = major; while 0.x, breaking changes bump minor).
+# It keeps a release PR open. Merging that PR updates CHANGELOG.md, creates the vX.Y.Z tag
+# and the GitHub Release, and the tag push triggers release.yml (binaries, packages, image).
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      # RELEASE_PLEASE_TOKEN is a fine-grained PAT (or GitHub App token) with contents and
+      # pull-requests write. A tag created with the default GITHUB_TOKEN does not trigger
+      # other workflows, so without it release.yml would never run.
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
