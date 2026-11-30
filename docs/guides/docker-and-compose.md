@@ -81,7 +81,7 @@ docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.tls.yml --e
 
 The `environment` entries of the override are merged with the ones in the base file. The container runs as uid 65532, so the key file must be readable by that user, while the directory and the key should not be readable by others. Keep the key out of the image and out of git.
 
-For the values of these settings and for TLS and proxy details, see [reverse-proxy-and-tls.md](reverse-proxy-and-tls.md) and the configuration table in [../../README.md](../../README.md).
+For the values of these settings and for TLS and proxy details, see [reverse-proxy-and-tls.md](reverse-proxy-and-tls.md) and the [configuration reference](../reference/configuration.md).
 
 ## Common tasks
 

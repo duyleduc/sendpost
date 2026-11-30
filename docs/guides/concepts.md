@@ -61,4 +61,4 @@ Anything unclear fails closed: a missing or disabled transport, an invalid allow
 
 Manual release sends a stored message to specific addresses. Every target must be on the allowlist and the transport must be enabled. A release is allowed even in capture mode, because it is an explicit action by a member and is still limited to the allowlist.
 
-For the reasoning behind these rules, see the Delivery policy section of [../../README.md](../../README.md) and [../ARCHITECTURE.md](../ARCHITECTURE.md). For the security side, see [security-model.md](security-model.md).
+For the reasoning behind these rules, see the [delivery policy reference](../reference/delivery-policy.md) and [../ARCHITECTURE.md](../ARCHITECTURE.md). For the security side, see [security-model.md](security-model.md).

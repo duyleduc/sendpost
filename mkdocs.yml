@@ -1,0 +1,49 @@
+site_name: Sandpost
+site_description: Self-hosted email capture and safe delivery for development, staging and CI.
+site_url: https://duyleduc.github.io/sendpost/
+repo_url: https://github.com/duyleduc/sendpost
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+    - content.action.edit
+
+nav:
+  - Home: index.md
+  - Guides:
+      - Overview: guides/README.md
+      - Quickstart: guides/quickstart.md
+      - Concepts: guides/concepts.md
+      - Docker and Compose: guides/docker-and-compose.md
+      - Packages: guides/packages.md
+      - Reverse proxy and TLS: guides/reverse-proxy-and-tls.md
+      - CI usage: guides/ci-usage.md
+      - Security model: guides/security-model.md
+      - Operations: guides/operations.md
+  - Reference:
+      - Configuration: reference/configuration.md
+      - Command line: reference/cli.md
+      - Access control: reference/access-control.md
+      - Messages and search: reference/messages.md
+      - Delivery policy: reference/delivery-policy.md
+  - Mailpit:
+      - Migration: MAILPIT_MIGRATION.md
+      - Compatibility matrix: MAILPIT_COMPATIBILITY.md
+  - Project:
+      - Product requirements: PRD.md
+      - Architecture: ARCHITECTURE.md
+      - Test strategy: TEST_STRATEGY.md
+      - Backlog: BACKLOG.md
+      - Releasing: RELEASING.md
+
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true

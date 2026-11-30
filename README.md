@@ -1,161 +1,88 @@
 # Sandpost
 
-Self-hosted email capture and safe delivery for development, staging and CI. One Go binary, a Svelte UI, Postgres. See [docs/PRD.md](docs/PRD.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/BACKLOG.md](docs/BACKLOG.md).
+[![CI](https://github.com/duyleduc/sendpost/actions/workflows/ci.yml/badge.svg)](https://github.com/duyleduc/sendpost/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Status: early development. M1 (capture core) is done: apps send mail through authenticated SMTP and it is stored and streamed live. M2 (access control) is done: login, sessions, users, groups, project roles, API tokens and an audit log, with the whole native API behind them, and the web UI for login, administration, tokens and audit (see "Access control" below). M3 (Mailpit-compatible API) is implemented: tests written for Mailpit work against `/api/v1` with a project token (see "Mailpit-compatible API" below). Running real Mailpit client libraries against it is still to do. M4 (delivery policy) is implemented: optional outbound delivery through a per-project SMTP relay with an allowlist, redirect mode and manual release (see "Delivery policy" below).
+Self-hosted email capture and safe delivery for development, staging and CI. One Go binary, a Svelte UI and Postgres.
 
-Guides for running and using Sandpost (quickstart, Docker and compose, packages, reverse proxy and TLS, CI, security model, operations): [docs/guides/](docs/guides/README.md).
+Your apps send mail through an authenticated SMTP port. Sandpost stores it, shows it live to your team, lets your tests wait for it, and, only if you decide so, delivers it for real to an allowlist. Nothing leaves by accident.
+
+Status: pre-1.0, first release (0.1.0) not tagged yet. Expect breaking changes between minor versions until 1.0. See the [changelog](CHANGELOG.md).
+
+![A captured message in the Sandpost inbox](docs/images/message.png)
+
+## Why Sandpost
+
+Tools like Mailpit are great for one developer on one machine. A team that shares staging environments and CI runs into the same gaps: who may see which mail, how parallel test runs avoid each other's messages, and how to let a few real addresses receive mail without any risk of mailing customers. Sandpost covers those.
+
+## Features
+
+- **Capture.** Authenticated SMTP (AUTH PLAIN and LOGIN, STARTTLS or implicit TLS). Messages are parsed and stored with headers, attachments and extracted links.
+- **Live inbox.** HTML rendered in a locked-down sandbox, text, raw source, headers and attachments. New mail appears without a reload. Full text search with `from:`, `to:`, `subject:`, `tag:` and date filters.
+- **Projects and access control.** Per-project inboxes and SMTP credentials. Users, groups, viewer, member and owner roles, API tokens, and an audit log. A project you have no role on looks like it does not exist.
+- **Built for CI.** `sandpost wait` and `sandpost extract` block until a message arrives, then print its verification link or one-time code. A run id keeps parallel runs apart. A GitHub Action and Jest, pytest and Playwright examples are included.
+- **Safe delivery.** Off by default. An owner can add an SMTP relay with an allowlist or a redirect address. The envelope is rewritten, `Bcc` is never sent, and any doubt fails closed.
+- **Mailpit-compatible API.** The Mailpit v1.31.6 REST API, scoped per project, so existing tests work after changing a base URL and a token. See the [compatibility matrix](docs/MAILPIT_COMPATIBILITY.md).
+- **Simple to run.** One binary or one container, Postgres as the only dependency. Live updates use Postgres `LISTEN/NOTIFY`, so replicas need no extra broker.
 
 ## Quick start
 
-Requirements: Go (see `go.mod`), Docker, Node 22 or later for the web app.
+You need Docker with the Compose plugin and `openssl`.
 
+```sh
+cp deploy/.env.example deploy/.env
+# edit deploy/.env: set SECRET_KEY (openssl rand -hex 32), POSTGRES_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up --build -d
+curl -fsS http://localhost:8080/readyz
 ```
-make dev        # builds the UI, Postgres in Docker, migrations, server on :8080 (SMTP :1025)
-make dev-nodb   # same without Docker: needs DATABASE_URL pointing at your own Postgres
+
+Open <http://localhost:8080>, sign in as the admin, create a project, then Settings, Create credential. Point your app at `localhost:1025` with that username and secret, and send a message. It shows up in the inbox right away.
+
+The [quickstart guide](docs/guides/quickstart.md) walks through it with a test script and a troubleshooting table.
+
+## Use it in CI
+
+```sh
+# the app under test sends mail with the header X-Run-Id: $SANDPOST_RUN_ID
+export SANDPOST_URL=https://mail.example.test SANDPOST_PROJECT=3 SANDPOST_TOKEN=spp_...
+CODE=$(sandpost extract --query 'to:me@example.test')   # waits, prints the one-time code
+```
+
+Exit codes tell a timeout (3) from a missing code (4). The [CI guide](docs/guides/ci-usage.md) covers the HTTP API, the GitHub Action and the [examples](examples/).
+
+## Documentation
+
+Browse the docs site at <https://duyleduc.github.io/sendpost/>, or read the same files here.
+
+| | |
+|---|---|
+| [Guides](docs/guides/README.md) | quickstart, concepts, Docker and Compose, reverse proxy and TLS, CI, security model, operations |
+| [Configuration](docs/reference/configuration.md) | every environment variable |
+| [Command line](docs/reference/cli.md) | `serve`, `migrate`, `admin`, `wait`, `extract` |
+| [Access control](docs/reference/access-control.md) | roles, sessions, tokens, audit log |
+| [Delivery policy](docs/reference/delivery-policy.md) | relay, allowlist, redirect, manual release |
+| [Native API](docs/openapi.yaml) | OpenAPI description of `/_/api/v1` |
+| [Moving from Mailpit](docs/MAILPIT_MIGRATION.md) | migration steps |
+| [Architecture](docs/ARCHITECTURE.md) | design decisions |
+
+## Development
+
+Requirements: Go (see `go.mod`), Docker, Node 22 or later.
+
+```sh
+make dev        # builds the UI, starts Postgres in Docker, runs migrations, serves on :8080 (SMTP :1025)
 make test       # unit and integration tests (integration tests need Docker, or TEST_DATABASE_URL)
 make lint
 make web-check  # svelte-check; `cd web && npm test` runs the web unit and component tests
-make openapi    # check docs/openapi.yaml against the routes and lint it (needs Node)
+make openapi    # check docs/openapi.yaml against the routes and lint it
 ```
 
-Run the full stack in containers:
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and rules.
 
-```
-cp deploy/.env.example deploy/.env   # then set SECRET_KEY (openssl rand -hex 32)
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env up --build
-```
+## Security
 
-## Configuration
-
-Environment variables, optionally preloaded from a `KEY=VALUE` file named by `SANDPOST_CONFIG_FILE` (environment wins over the file). In the file, values may be wrapped in single or double quotes (taken literally, no escapes), and `#` starts a comment at the start of a line, after a closing quote, or after a space in an unquoted value. A file holding `SECRET_KEY` or `ADMIN_PASSWORD` is refused when group or others can read it (`chmod 600`; for Docker secret mounts set the mode to `0400`).
-
-| Variable | Required | Default | Notes |
-|---|---|---|---|
-| `DATABASE_URL` | yes | | Postgres connection string |
-| `SECRET_KEY` | yes | | at least 32 bytes with at least 8 distinct characters, for example `openssl rand -hex 32` |
-| `SMTP_LISTEN` | no | `:1025` | |
-| `HTTP_LISTEN` | no | `:8080` | |
-| `TLS_CERT_FILE`, `TLS_KEY_FILE` | no | | set both or neither |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | no | | first boot bootstrap, set both or neither. Creates an admin (password change required at first login) only when there are no users yet, never overwrites |
-| `COOKIE_SECURE` | no | `true` | marks the UI session cookie `Secure` and uses the `__Host-` cookie name. Works over HTTPS (also behind a TLS terminating proxy) and on `http://localhost` in Chrome and Firefox. Set `false` only for plain http on another host name (for example a LAN address) or Safari on localhost. `make dev` and `make dev-nodb` default it to `false` |
-| `MAX_MESSAGE_BYTES` | no | 26214400 | |
-| `SMTP_TLS_MODE` | no | `off`, or `starttls` when a certificate is set | `off` (plaintext, AUTH allowed without TLS), `starttls` and `required` (STARTTLS offered, AUTH only after it), `implicit` (TLS from the first byte). Anything but `off` needs the certificate |
-| `LOG_LEVEL`, `LOG_FORMAT` | no | `info`, `text` | format is `text` or `json` |
-| `SMTP_MAX_CONNECTIONS` | no | `100` | concurrent SMTP connections, further clients wait in the listen backlog |
-| `TRUSTED_PROXIES` | no | | comma separated CIDRs (or addresses) of reverse proxies whose `X-Forwarded-For` is believed for the login rate limit. The rightmost hop that is not a trusted proxy is the client. Empty trusts nobody |
-| `RELAY_DENY_CIDRS` | no | | comma separated CIDRs the delivery relay must never connect to, for example `127.0.0.0/8,169.254.0.0/16`. Empty (default) denies nothing |
-
-## Using it
-
-1. Open the UI and sign in (first boot: `ADMIN_EMAIL` and `ADMIN_PASSWORD`, then choose a new password when asked). As an admin create a project, then Settings, Create credential. The secret is generated by the server and shown once, with a copyable `.env` snippet.
-2. Point your app at the SMTP host and port with AUTH PLAIN or LOGIN. Unauthenticated `MAIL FROM` is refused, and the credential alone decides which project receives the mail.
-3. Messages show up live in the project inbox (HTML in a sandboxed iframe with scripts and remote content blocked, text, source, headers, attachments, links).
-
-Behavior worth knowing:
-- Failed SMTP logins are limited per source IP (10 failures per 5 minutes, then 454 until they age out). Messages above `MAX_MESSAGE_BYTES` get 552.
-- Search syntax in the inbox: `from:` `to:` `subject:` `tag:` `body:` `date:YYYY-MM-DD` `after:` `before:`, quoted values for spaces, plain words match subject and body.
-- Tag rules (Settings) tag messages at ingest by header (for example `X-Run-Id` into `run:{value}`) or recipient, with `*` wildcards.
-- Live updates use Postgres `LISTEN/NOTIFY` and SSE, so every replica pushes to its own browsers.
-- CI helpers: `GET /_/api/v1/projects/{pid}/wait?run=$CI_RUN_ID&q=subject:welcome&timeout=60` blocks until a matching message arrived (or `timed_out` is true), then `GET /_/api/v1/projects/{pid}/messages/{mid}/extract` returns its `links` and one-time `codes`. Have the app under test send an `X-Run-Id: $CI_RUN_ID` header (or send `X-Run-Id` with the request) so parallel runs of one project never see each other's mail. A read-only project token is enough. The same from the command line, or from GitHub Actions: see "CI helpers" under Commands and [examples/](examples/) (Jest, pytest, Playwright).
-- Native API under `/_/api/v1`, described in [docs/openapi.yaml](docs/openapi.yaml). Writes must send `Content-Type: application/json`.
-
-## Access control
-
-Every native API route except login and the signed preview URLs needs authentication, either a browser session or an API token.
-
-- In the UI: admins get an Admin menu (users, groups with members, audit log) and create projects. Project owners get Settings (SMTP credentials, tag rules, project API tokens, group roles) and the project Audit page. Everyone can manage their own API tokens and password under their name in the top bar. Actions a role does not allow are hidden, the server still enforces them.
-- The first admin comes from `ADMIN_EMAIL` and `ADMIN_PASSWORD` and must change the password at first login. Admins create users and groups, assign groups to projects with a role (viewer, member or owner), and create projects. A user's role on a project is the highest role among its groups.
-- Log in with `POST /_/api/v1/auth/login` (`{"email", "password"}`). The response sets the session cookie and returns a `csrf_token` that must be sent as `X-CSRF-Token` on every write. While `must_change_password` is true only `POST /auth/password`, `GET /auth/me` and logout work.
-- For scripts and CI use API tokens: `POST /_/api/v1/users/me/tokens` (user token, `spu_...`) or `POST /_/api/v1/projects/{id}/tokens` (project token, `spp_...`, pinned to one project, scopes `read` and `write`). The secret is shown once, send it as `Authorization: Bearer <token>`. Tokens never exceed what their owner may do and can be revoked.
-- A project you have no role on answers 404, exactly like a project that does not exist. A visible project where your role is too low answers 403.
-- Admin actions are recorded in an audit log: `GET /_/api/v1/audit` for admins, `GET /_/api/v1/projects/{id}/audit` for project owners.
-
-Plain http note: with the default `COOKIE_SECURE=true` the session cookie is only stored by clients that treat the origin as secure, which includes `http://localhost` in Chrome, Firefox and recent curl, but not Safari or `http://<lan-address>`. Use HTTPS, or set `COOKIE_SECURE=false` for such setups.
-
-```
-curl -c jar -H 'Content-Type: application/json' -d '{"email":"admin@example.com","password":"..."}' localhost:8080/_/api/v1/auth/login
-curl -b jar -H 'Content-Type: application/json' -H "X-CSRF-Token: $CSRF" -d '{"name":"Shop"}' localhost:8080/_/api/v1/projects
-```
-
-## Mailpit-compatible API
-
-An existing per-project Mailpit setup moves to Sandpost by changing the base URL and the credential. The API of Mailpit v1.31.6 is served, project-scoped, at `/api/v1` (project token) and `/p/{project-slug}/api/v1` (project token, or a user token with a role on the project): list, search, get message, raw, headers, attachments, `/view/{id}.html|.txt`, delete, mark read and tags. Send the token as `Authorization: Bearer <token>`, or as the password of HTTP Basic auth with any username.
-
-```
-curl -u x:$SANDPOST_TOKEN 'localhost:8080/api/v1/search?query=to:user@example.test&limit=5'
-```
-
-Reads need the `read` scope, delete and tag changes need `write`. Message ids are decimal strings. Release works with a transport and an allowlist (see Delivery policy). Not supported (answers 501): send, chaos, HTML/link/spam checks, thumbnails. See [docs/MAILPIT_COMPATIBILITY.md](docs/MAILPIT_COMPATIBILITY.md) for the endpoint matrix, the search syntax and the deviations, and [docs/MAILPIT_MIGRATION.md](docs/MAILPIT_MIGRATION.md) for the migration steps. The vendored contract is in [docs/mailpit](docs/mailpit).
-
-## Delivery policy
-
-Off by default: Sandpost only captures mail. A project owner can add one outbound SMTP relay (Settings, Delivery: generic SMTP or Amazon SES SMTP) and a policy:
-
-- **Capture only** (default): nothing is ever sent.
-- **Allow**: recipients on the allowlist (addresses or whole domains such as `@example.com`) get the mail for real, the others get nothing.
-- **Redirect**: allowlisted recipients get the mail for real, every other recipient is replaced by one redirect address. The original recipients are kept in `X-Original-To` and `X-Original-Cc`, the subject can get a prefix.
-
-The envelope is rewritten, not only the headers, `Bcc` is never sent, and allowed and redirected recipients are delivered as separate messages. A copy always stays in Sandpost. Anything unclear fails closed: a missing or disabled transport, an invalid allowlist entry or redirect address, an unparsable recipient, a password that can not be decrypted: nothing is sent, and the Delivery tab of the message says why. A new transport starts disabled, and changing its host, port, user, encryption or type disables it again and asks for the password again. Certificates are always verified and a password is never sent without TLS.
-
-The relay password is encrypted at rest with a key derived from `SECRET_KEY`. After changing `SECRET_KEY`, owners have to enter their relay passwords again. Delivery runs as jobs on [River](https://github.com/riverqueue/river) (Postgres backed, MPL-2.0, used unmodified): up to 5 attempts, with a status per recipient. `sandpost migrate up` also creates River's tables.
-
-A message can also be released manually to specific addresses (message page, Delivery tab, or Mailpit's `POST /api/v1/message/{ID}/release`). Every target must be on the allowlist and the transport must be enabled. Settings need the owner role, a release needs member, the delivery status of a message needs viewer. See ARCHITECTURE for the details.
-
-## Comments and activity
-
-Members and owners (and project tokens with the `write` scope) can comment on a message, viewers can read the thread: `GET|POST /_/api/v1/projects/{id}/messages/{mid}/comments`, or the Comments tab of the message page. Comments are plain text of 1 to 2000 characters, shown exactly as typed and never as HTML, and they can not be edited or deleted. The address of a message page (`/projects/{id}/messages/{mid}`, "Copy link") works as a permalink: whoever opens it signs in first and needs a role on the project. The Activity page (`GET /_/api/v1/projects/{id}/activity`) lists the messages received, the comments and the manual releases of a project, for every role. Unlike the owner only audit log it carries nothing about settings, credentials or roles.
-
-## Commands
-
-`sandpost serve`, `sandpost migrate [up|down|status]` (up also applies River's job queue migrations, down only rolls back Sandpost's own), `sandpost admin`, and the CI helpers `sandpost wait` and `sandpost extract`.
-
-### CI helpers (`sandpost wait`, `sandpost extract`)
-
-They talk to the HTTP API with a project token, so they run anywhere (no database access). Configuration comes from the environment, flags override it:
-
-| Variable | Flag | Meaning |
-|---|---|---|
-| `SANDPOST_URL` | `--server` | server address |
-| `SANDPOST_PROJECT` | `--project` | numeric project id |
-| `SANDPOST_TOKEN` | none | project API token, scope `read` is enough (environment only, so it stays out of `ps` and logs) |
-| `SANDPOST_RUN_ID` | `--run` | run id, then `GITHUB_RUN_ID`, `CI_PIPELINE_ID`, `BUILDKITE_BUILD_ID`, `CIRCLE_WORKFLOW_ID`; `--run=` turns the filter off |
-
-```
-sandpost wait --query 'subject:welcome' --timeout 60          # prints the message id(s), one per line
-CODE=$(sandpost extract --query 'to:me@example.test')          # waits, prints the first one-time code
-LINK=$(sandpost extract --link-contains /verify --run "$RUN")  # first link containing /verify
-sandpost extract --message 42 --code-pattern 'PIN: (\d{4})' --json
-```
-
-`wait` accepts `--query`, `--count` (1 to 50), `--timeout` (seconds or a duration such as `45s`, 0 to 120s, default 30s), `--after-id` and `--json`. `extract` waits like `wait` (and reads the oldest match, `--latest` the newest) unless `--message ID` is given, then prints the first code, or the first link when `--link-contains` is set without `--code-pattern` (`--print code|link` forces it, `--all` prints every value, `--json` prints `message_id`, `value`, `links` and `codes`). Only the value goes to stdout, messages go to stderr. Both print a warning on stderr when `SANDPOST_URL` is plain `http://` to a host other than localhost, since the token then crosses the network unencrypted.
-
-| Exit | Meaning |
-|---|---|
-| 0 | matched, value printed |
-| 1 | error (server unreachable, 401, 403, 404, 400, ...) |
-| 2 | usage (missing configuration, bad flag or value) |
-| 3 | timeout: fewer than `count` messages (`wait`) or none (`extract`) before the timeout |
-| 4 | `extract`: the message has no such code or link |
-
-Use the same run id for the application under test (header `X-Run-Id`) and the CLI. `GITHUB_RUN_ID` is identical for a re-run of a workflow, so in GitHub Actions set `SANDPOST_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}` on the job and send that same value as the header.
-
-GitHub Action (composite, at the repository root): `uses: sandpost-mail/sendpost@main` with `command: install` puts the CLI on `PATH`, `command: wait` or `command: extract` runs it and sets the outputs `message-id`, `message-ids`, `value` (masked in the log when it is a code) and `json`; a timeout fails the step. Inputs: `server-url`, `project`, `token`, `run-id`, `query`, `count`, `timeout`, `after-id`, `message-id`, `print`, `link-contains`, `code-pattern`, `latest`; the URL, project and token also default to `SANDPOST_URL`, `SANDPOST_PROJECT` and `SANDPOST_TOKEN` in the job environment. The action builds the CLI from its own checkout (needs a Linux or macOS runner, no release binaries exist yet). Ready to copy workflows for Jest, pytest and Playwright are in [examples/](examples/).
-
-### Account recovery (`sandpost admin`)
-
-Run on the server with direct database access (`DATABASE_URL` and `SECRET_KEY`, loaded like `serve`), with Docker Compose `docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec app /sandpost admin ...` (add `-T` when piping a password with `--password-stdin`). This is how a locked out last administrator recovers.
-
-| Command | Effect |
-|---|---|
-| `sandpost admin list-users` | list users (id, email, admin, disabled, must change password) |
-| `sandpost admin create-admin <email> [--name N]` | create an administrator, password change required at first login |
-| `sandpost admin reset-password <email>` | set a new password, require a change at next login, end all of the user's sessions and revoke all of the user's API tokens |
-| `sandpost admin unlock <email>` | enable a disabled user (clears `disabled_at`) |
-| `sandpost admin promote <email>` | make the user an administrator |
-
-Passwords are read from a prompt without echo (asked twice), or from the first line of stdin with `--password-stdin`, never from arguments. Example: `printf '%s\n' "$NEW_PASSWORD" | sandpost admin reset-password a@example.com --password-stdin`. Every change is written to the audit log with no user actor and `"actor": "cli"` in its detail. Login rate limits are kept in memory only, so they are not stored in the database: restart the server to clear them.
+Please report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md). The [security model](docs/guides/security-model.md) explains what Sandpost protects and what you must do yourself.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). Third party licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,6 +1,6 @@
 # Security model
 
-This guide describes what Sandpost protects, how, and what you have to do yourself. It is written for the person who deploys and operates an instance. The design details are in [../ARCHITECTURE.md](../ARCHITECTURE.md). Report vulnerabilities as described in [SECURITY.md](../../SECURITY.md), not in a public issue.
+This guide describes what Sandpost protects, how, and what you have to do yourself. It is written for the person who deploys and operates an instance. The design details are in [../ARCHITECTURE.md](../ARCHITECTURE.md). Report vulnerabilities as described in [SECURITY.md](https://github.com/duyleduc/sendpost/tree/main/SECURITY.md), not in a public issue.
 
 ## What is sensitive
 
