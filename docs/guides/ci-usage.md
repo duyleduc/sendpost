@@ -1,6 +1,6 @@
 # Using Sandpost in CI
 
-A test that sends mail usually needs one of three things back: the message, a link from it, or a one-time code. Sandpost gives you the `wait` and `extract` commands for this, in three forms: the `sandpost` CLI (any CI system), the same commands in the HTTP API (any language), and a composite GitHub Action. The ready examples are in [../../examples/](../../examples/): Jest, pytest and Playwright, each with a `ci.example.yml`.
+A test that sends mail usually needs one of three things back: the message, a link from it, or a one-time code. Sandpost gives you the `wait` and `extract` commands for this, in three forms: the `sandpost` CLI (any CI system), the same commands in the HTTP API (any language), and a composite GitHub Action. The ready examples are in [examples/](https://github.com/duyleduc/sendpost/tree/main/examples): Jest, pytest and Playwright, each with a `ci.example.yml`.
 
 ## Setup
 
@@ -37,7 +37,7 @@ sandpost wait --query 'subject:welcome' --timeout 60
 sandpost wait --query 'to:me@example.test' --count 2 --timeout 45s --json
 ```
 
-`wait` accepts `--query` (the inbox search syntax, see [../../README.md](../../README.md)), `--count` (1 to 50, default 1), `--timeout` (seconds, or a duration such as `45s`, from 0 to 120 seconds, default 30 seconds), `--after-id` (only messages with a larger id, useful to skip mail from an earlier step) and `--json`.
+`wait` accepts `--query` (the inbox search syntax, see [messages and search](../reference/messages.md)), `--count` (1 to 50, default 1), `--timeout` (seconds, or a duration such as `45s`, from 0 to 120 seconds, default 30 seconds), `--after-id` (only messages with a larger id, useful to skip mail from an earlier step) and `--json`.
 
 `sandpost extract` waits the same way, then prints one value from the first matching message: the first one-time code, or the first link when you ask for links.
 
@@ -118,9 +118,9 @@ The action was run locally against a real binary but has not been run on a GitHu
 
 ## Examples
 
-- [../../examples/jest](../../examples/jest): Jest tests with a helper that runs the CLI.
-- [../../examples/pytest](../../examples/pytest): pytest tests, with `conftest.py` and a helper that runs the CLI.
-- [../../examples/playwright](../../examples/playwright): Playwright tests that sign up and wait for the verification mail.
+- [examples/jest](https://github.com/duyleduc/sendpost/tree/main/examples/jest): Jest tests with a helper that runs the CLI.
+- [examples/pytest](https://github.com/duyleduc/sendpost/tree/main/examples/pytest): pytest tests, with `conftest.py` and a helper that runs the CLI.
+- [examples/playwright](https://github.com/duyleduc/sendpost/tree/main/examples/playwright): Playwright tests that sign up and wait for the verification mail.
 
 Each example includes a stand-in application that sends mail over SMTP with `X-Run-Id`, a helper, and a `ci.example.yml`. The examples are not in `.github/workflows/` on purpose: they are templates for your repository, not workflows of this one.
 

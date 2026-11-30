@@ -46,7 +46,7 @@ ADMIN_PASSWORD=<at least 12 characters>
 EOF
 ```
 
-`ADMIN_EMAIL` and `ADMIN_PASSWORD` only create the first administrator when no users exist, so you can remove them after the first sign in. Every setting is in the table of [../../README.md](../../README.md). Keep the file at 0600, since it holds `SECRET_KEY`.
+`ADMIN_EMAIL` and `ADMIN_PASSWORD` only create the first administrator when no users exist, so you can remove them after the first sign in. Every setting is in the [configuration reference](../reference/configuration.md). Keep the file at 0600, since it holds `SECRET_KEY`.
 
 Set `SMTP_TLS_MODE`, `TLS_CERT_FILE` and `TLS_KEY_FILE` in the same file when you need TLS on SMTP (see [reverse-proxy-and-tls.md](reverse-proxy-and-tls.md)). Keep `COOKIE_SECURE` at its default `true` once the UI is served over HTTPS.
 

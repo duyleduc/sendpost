@@ -68,7 +68,7 @@ print("sent")
 SANDPOST_SMTP_USER='sp_...' SANDPOST_SMTP_PASSWORD='...' python3 send-test.py
 ```
 
-The message appears in the project inbox at once, without a page reload. Open it to see the text, headers, source and links. The examples in [../../examples/](../../examples/) do the same thing from Jest, pytest and Playwright.
+The message appears in the project inbox at once, without a page reload. Open it to see the text, headers, source and links. The examples in [examples/](https://github.com/duyleduc/sendpost/tree/main/examples) do the same thing from Jest, pytest and Playwright.
 
 Sandpost only captures this message. Nothing is delivered to `user@example.test`, because a new project has no delivery policy (see [concepts.md](concepts.md)).
 

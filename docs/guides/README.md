@@ -15,10 +15,10 @@ Start with the quickstart if you are new. The other guides cover one topic each.
 
 Related reference documents:
 
-- [../../README.md](../../README.md): overview, full configuration table, command list.
+- [../reference/](../reference/configuration.md): configuration, command line, access control, delivery policy and search syntax.
 - [../openapi.yaml](../openapi.yaml): the native API under `/_/api/v1`.
 - [../MAILPIT_MIGRATION.md](../MAILPIT_MIGRATION.md) and [../MAILPIT_COMPATIBILITY.md](../MAILPIT_COMPATIBILITY.md): moving from a per-project Mailpit.
 - [../ARCHITECTURE.md](../ARCHITECTURE.md) and [../PRD.md](../PRD.md): design decisions.
-- [../../examples/](../../examples/): Jest, pytest and Playwright examples.
+- [examples/](https://github.com/duyleduc/sendpost/tree/main/examples): Jest, pytest and Playwright examples.
 
 Sandpost commands and environment variables in these guides match the code in `cmd/sandpost` and `internal/config`. Examples that use tools outside the repository (nginx, Caddy, pg_dump, openssl, Python) are standard usage of those tools. The package guide describes a layout that is not built yet and says so.
