@@ -3,9 +3,9 @@
 [![CI](https://github.com/duyleduc/sendpost/actions/workflows/ci.yml/badge.svg)](https://github.com/duyleduc/sendpost/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Self-hosted email capture and safe delivery for development, staging and CI. One Go binary, a Svelte UI and Postgres.
+**One email sandbox for all your projects, your team and your CI.** Self-hosted, with a Mailpit-compatible API.
 
-Your apps send mail through an authenticated SMTP port. Sandpost stores it, shows it live to your team, lets your tests wait for it, and, only if you decide so, delivers it for real to an allowlist. Nothing leaves by accident.
+Your apps send mail through an authenticated SMTP port, each project with its own credentials and its own inbox. Sandpost stores the mail, shows it live to the right people, lets your tests wait for it, and, only if you decide so, delivers it for real to an allowlist. Nothing leaves by accident. One Go binary, a Svelte UI and Postgres.
 
 Status: pre-1.0, first release (0.1.0) not tagged yet. Expect breaking changes between minor versions until 1.0. See the [changelog](CHANGELOG.md).
 
@@ -13,7 +13,18 @@ Status: pre-1.0, first release (0.1.0) not tagged yet. Expect breaking changes b
 
 ## Why Sandpost
 
-Tools like Mailpit are great for one developer on one machine. A team that shares staging environments and CI runs into the same gaps: who may see which mail, how parallel test runs avoid each other's messages, and how to let a few real addresses receive mail without any risk of mailing customers. Sandpost covers those.
+Tools like Mailpit are great for one developer on one machine. If you work on several apps, or share staging and CI with a team, you end up running one instance per project or reading everything in one mixed inbox. You then run into the same gaps: who may see which mail, how parallel test runs avoid each other's messages, and how to let a few real addresses receive mail without any risk of mailing customers. Sandpost runs once and covers those.
+
+| | Sandpost | Mailpit |
+|---|---|---|
+| Several projects on one server | Yes, separate inbox and SMTP credentials per project | One inbox per instance |
+| Users, roles and audit log | Viewer, member, owner, API tokens, audit log | Single shared access |
+| Parallel CI runs | Run id keeps runs apart, `sandpost wait` and `extract` | Query the API yourself |
+| Mailpit REST API | v1.31.6, scoped per project | Native |
+| Storage | Postgres | SQLite, no external dependency |
+| Footprint | Binary plus Postgres | Single binary |
+
+Mailpit stays the lighter choice for a single developer on a single machine. Moving a project over only takes a new base URL and token, see [Moving from Mailpit](docs/MAILPIT_MIGRATION.md).
 
 ## Features
 
